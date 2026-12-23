@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: #f4efe2;
+  color: #222;
+  text-align: center;
+}
+
+main { width: 100%; max-width: 420px; }
+
+button {
+  width: 100%;
+  min-height: 56px;
+  font: inherit;
+  font-size: 1.2rem;
+  border: 0;
+  border-radius: 12px;
+  background: #2f5d3a;
+  color: #fff;
+  touch-action: manipulation;
+}
+
+dialog {
+  width: min(90vw, 360px);
+  border: 0;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
