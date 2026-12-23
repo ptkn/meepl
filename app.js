@@ -283,7 +283,12 @@ undoDialog.addEventListener('close', () => {
 // One line per score, newest first, with the player's total at that point.
 function renderLog() {
   const totals = {};
-  const items = game.entries.map((entry) => {
+  // Fills compare the scores that stand. Undone scores and adjustments get
+  // none, so a mistake cannot dwarf everything else.
+  const undone = new Set(game.entries.filter((entry) => entry.undo).map((entry) => entry.of));
+  const stands = (entry, i) => entry.points > 0 && !entry.undo && !undone.has(i);
+  const biggest = Math.max(...game.entries.filter(stands).map((entry) => entry.points));
+  const items = game.entries.map((entry, i) => {
     const button = buttonFor(entry.colour);
     totals[entry.colour] = (totals[entry.colour] ?? 0) + entry.points;
     const item = meeple(button, 'li', '');
@@ -312,6 +317,10 @@ function renderLog() {
       after.append(note);
     }
     item.append(name, change, after);
+    if (stands(entry, i)) {
+      item.style.setProperty('--meeple', button.style.getPropertyValue('--meeple'));
+      item.style.setProperty('--share', entry.points / biggest);
+    }
     return item;
   }).reverse();
   if (items.length === 0) {

@@ -293,3 +293,18 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #log-list { min-width: 0; }
 #log-list .name { width: 80px; }
 #log-list .name small { color: #555; }
+
+/* A faint bar behind each score, sized against the biggest one. It stops just
+   short of the total, which has a fixed width so every bar ends in line. */
+#log-list li { position: relative; isolation: isolate; overflow: hidden; }
+#log-list li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: calc((100% - 100px) * var(--share, 0));
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--meeple) 8%, transparent),
+    color-mix(in srgb, var(--meeple) 30%, transparent));
+}
+#log-list .after { flex: none; width: 80px; }
