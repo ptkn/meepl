@@ -137,8 +137,16 @@ button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
   user-select: none;
 }
 
-.row .who { width: 72px; font-size: 1rem; font-weight: 700; }
-.row .meeple { --meeple: var(--ink); stroke: none; height: clamp(28px, 6dvh, 40px); }
+/* The meeple sits on a white tile the same size as the + button, like a cut-out. */
+.row .who {
+  width: clamp(44px, 9dvh, 88px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #fff;
+}
+.row .meeple { width: 80%; height: 80%; stroke: none; }
 .row .total { flex: 1; font-size: clamp(2.6rem, 9dvh, 4.8rem); font-weight: 700; line-height: 1; }
 
 .row .add {
@@ -307,7 +315,8 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
     color-mix(in srgb, var(--meeple) 8%, transparent),
     color-mix(in srgb, var(--meeple) 30%, transparent));
 }
-#log-list .after { flex: none; width: 80px; }
+#log-list .after { flex: none; width: 80px; color: #6b6b6b; font-size: 1.2rem; }
+#log-list .after small { font-size: 0.8rem; }
 
 /* Standings: each player's meeple runs along a lane at the foot of the row. */
 .row { position: relative; padding-bottom: clamp(18px, 3.6dvh, 30px); }
@@ -390,8 +399,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 
 /* Short phones: trim the row contents so the lane has room. */
 @media (max-height: 700px) {
-  .row .meeple { height: 24px; }
-  .row .who { font-size: 0.85rem; }
-  .row .add { width: 42px; border-radius: 12px; font-size: 2.6rem; }
+  .row .who, .row .add { width: 42px; border-radius: 12px; }
+  .row .add { font-size: 2.6rem; }
   .row .total { font-size: 2.5rem; }
 }

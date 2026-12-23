@@ -187,7 +187,7 @@ function showGame() {
     const leading = lead > 0 && total(colour) === lead;
     row.setAttribute('aria-label',
       `${name}: ${total(colour)} points${leading ? ', leading' : ''}. Add points`);
-    const who = meeple(button, 'span', name);
+    const who = meeple(button, 'span', '');
     who.className = 'who';
     who.firstChild.style.removeProperty('--meeple');
     const score = document.createElement('span');
@@ -357,7 +357,7 @@ function renderLog() {
     change.textContent = signed(entry.undo ? -entry.points : entry.points);
     const after = document.createElement('span');
     after.className = 'after';
-    after.textContent = `total ${totals[entry.colour]}`;
+    after.textContent = totals[entry.colour];
     // Undos and adjustments share the red style.
     const red = entry.undo || (entry.points < 0 && !entry.putBack);
     if (red) item.className = 'adjustment';
