@@ -1,7 +1,7 @@
 const MIN_PLAYERS = 2;
 const STORAGE_KEY = 'meepl-game';
 const DARK_TEXT = ['pink', 'yellow']; // Colours that need dark text on top.
-const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery' };
+const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery', final: 'Final' };
 const STEPS = { city: 2, road: 1 }; // Points added by one tap of the big button.
 // The small button always takes off 1.
 // A lane is this many points long, like the board's track, until the leader
@@ -68,7 +68,7 @@ function addEntry(entry) {
   game.entries.push({ ...entry, at: Date.now() });
   saveGame();
   showGame();
-  if (!entry.undo) flash(entry); // Undo has its own pop-up.
+  if (!entry.undo && phase() === 'play') flash(entry); // Undo has its own pop-up.
 }
 
 // Shows "+8" on the player's row for a moment.
@@ -169,9 +169,14 @@ confirmDialog.addEventListener('close', () => {
 // Shows the score screen if a game is in progress, otherwise the colour screen.
 function showGame() {
   setupScreen.hidden = Boolean(game);
-  scoreScreen.hidden = !game;
+  scoreScreen.hidden = phase() !== 'play';
+  finalScreen.hidden = phase() !== 'final';
+  resultsScreen.hidden = phase() !== 'results';
   keepScreenOn();
   if (!game) return;
+  if (phase() === 'final') renderFinal();
+  if (phase() === 'results') renderResults();
+  if (phase() !== 'play') return;
   const lead = Math.max(...game.players.map(total));
   const laneLength = Math.max(LANE_POINTS, lead);
   undoButton.disabled = lastScoreIndex() === -1;
@@ -296,16 +301,16 @@ addDialog.addEventListener('close', () => {
 
 // "+6", or "−2" for an adjustment.
 function signed(points) {
-  return points > 0 ? `+${points}` : `−${-points}`;
+  return points >= 0 ? `+${points}` : `−${-points}`;
 }
 
 let lastUndone = null; // The score shown in the Undone pop-up.
 
 undoButton.addEventListener('click', () => {
   const of = lastScoreIndex();
-  const { colour, points, type } = game.entries[of];
-  lastUndone = { colour, points, type };
-  addEntry({ colour, points: -points, type, undo: true, of });
+  const { colour, points, type, final } = game.entries[of];
+  lastUndone = { colour, points, type, final };
+  addEntry({ colour, points: -points, type, final, undo: true, of });
 
   const button = buttonFor(colour);
   undoWhat.replaceChildren(
@@ -395,7 +400,193 @@ endButton.addEventListener('click', () => {
 
 endDialog.addEventListener('close', () => {
   if (endDialog.returnValue !== 'end') return;
+  setPhase('final');
+});
+
+// ---- Final scoring and results ----
+
+const finalScreen = document.getElementById('final');
+const resultsScreen = document.getElementById('results');
+const race = document.getElementById('race');
+const finalEntry = document.getElementById('final-entry');
+const finalDone = document.getElementById('final-done');
+const finalWho = document.getElementById('final-who');
+const finalSubmit = document.getElementById('final-submit');
+const resultsTitle = document.getElementById('results-title');
+const resultsList = document.getElementById('results-list');
+const newDialog = document.getElementById('new-dialog');
+
+let chosen = null; // A player picked by tapping, instead of the next in line.
+let finalInput = { colour: null, points: 0, typing: false };
+let finishing = false; // True while the last meeple is still moving.
+
+// 'play', 'final' or 'results'; null when there is no game.
+function phase() {
+  return game ? game.phase ?? 'play' : null;
+}
+
+function setPhase(next) {
+  game.phase = next;
+  chosen = null;
+  finalInput = { colour: null, points: 0, typing: false };
+  saveGame();
+  showGame();
+}
+
+function finalEntries(colour) {
+  const undone = new Set(game.entries.filter((entry) => entry.undo).map((entry) => entry.of));
+  return game.entries.filter((entry, i) =>
+    entry.colour === colour && entry.final && !entry.undo && !undone.has(i));
+}
+
+const hasScored = (colour) => finalEntries(colour).length > 0;
+const finalPoints = (colour) => finalEntries(colour).reduce((sum, entry) => sum + entry.points, 0);
+
+// Lowest score goes first, judged on the scores before final scoring.
+function nextToScore() {
+  const before = (colour) => total(colour) - finalPoints(colour);
+  return game.players.filter((colour) => !hasScored(colour))
+    .sort((a, b) => before(a) - before(b))[0] ?? null;
+}
+
+function styleFor(element, colour) {
+  element.style.setProperty('--meeple', buttonFor(colour).style.getPropertyValue('--meeple'));
+  element.style.setProperty('--ink', DARK_TEXT.includes(colour) ? '#111' : '#fff');
+}
+
+// The lanes are made once and then moved, so that changes are animated.
+function buildRace() {
+  const key = game.players.join();
+  if (race.dataset.players === key) return;
+  race.dataset.players = key;
+  race.style.setProperty('--count', game.players.length);
+  race.replaceChildren(...game.players.map((colour) => {
+    const lane = document.createElement('button');
+    lane.type = 'button';
+    lane.className = 'racer';
+    lane.dataset.player = colour;
+    styleFor(lane, colour);
+    lane.innerHTML = `<span class="tick"></span>
+      <span class="course"><span class="run"></span><svg class="runner" viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg></span>
+      <span class="sum"></span>`;
+    lane.addEventListener('click', () => {
+      if (finishing) return;
+      chosen = colour;
+      finalInput.colour = null; // Start their entry afresh.
+      renderFinal();
+    });
+    return lane;
+  }));
+}
+
+function renderFinal() {
+  buildRace();
+  const length = Math.max(LANE_POINTS, ...game.players.map(total));
+  // Lowest at the top, leader at the bottom.
+  const order = [...game.players].sort((a, b) => total(a) - total(b));
+  const current = chosen ?? nextToScore();
+
+  race.querySelectorAll('.racer').forEach((lane) => {
+    const colour = lane.dataset.player;
+    const done = hasScored(colour);
+    lane.style.setProperty('--rank', order.indexOf(colour));
+    lane.style.setProperty('--share', total(colour) / length);
+    lane.classList.toggle('current', colour === current);
+    lane.querySelector('.tick').textContent = done ? '✓' : '';
+    lane.querySelector('.sum').textContent = total(colour);
+    lane.setAttribute('aria-label',
+      `${buttonFor(colour).dataset.name}: ${total(colour)} points${done ? ', final score in' : ''}`);
+  });
+
+  finalEntry.hidden = !current;
+  finalDone.hidden = Boolean(current);
+  if (!current) return;
+
+  const done = hasScored(current);
+  if (finalInput.colour !== current) {
+    finalInput = { colour: current, points: done ? finalPoints(current) : 0, typing: false };
+  }
+  const button = buttonFor(current);
+  const who = meeple(button, 'div', `${button.dataset.name}${done ? ' (change)' : ''}`);
+  const value = document.createElement('output');
+  value.textContent = finalInput.points;
+  who.append(value);
+  finalWho.replaceChildren(who);
+  finalSubmit.textContent = done ? `Change to ${finalInput.points}`
+    : `Add ${finalInput.points} ${finalInput.points === 1 ? 'point' : 'points'}`;
+}
+
+document.querySelectorAll('[data-final-key]').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (finishing) return;
+    const key = button.dataset.finalKey;
+    const digits = String(finalInput.points);
+    if (key === 'clear') finalInput.points = 0;
+    else if (key === 'back') finalInput.points = Number(digits.slice(0, -1));
+    else finalInput.points = Number((finalInput.typing ? digits : '') + key) % 1000;
+    finalInput.typing = key !== 'clear';
+    renderFinal();
+  });
+});
+
+finalSubmit.addEventListener('click', () => {
+  if (finishing) return;
+  const { colour, points } = finalInput;
+  // The log only ever grows, so a change is recorded as the difference.
+  const difference = points - finalPoints(colour);
+  const changed = !hasScored(colour) || difference !== 0;
+  chosen = null;
+  finalInput = { colour: null, points: 0, typing: false };
+  if (changed) addEntry({ colour, points: difference, type: 'final', final: true });
+  else renderFinal();
+
+  if (game.players.every(hasScored)) {
+    finishing = true;
+    setTimeout(() => {
+      finishing = false;
+      if (phase() === 'final') setPhase('results');
+    }, 1200);
+  }
+});
+
+function renderResults() {
+  const ranked = [...game.players].sort((a, b) => total(b) - total(a));
+  const best = total(ranked[0]);
+  const winners = ranked.filter((colour) => total(colour) === best)
+    .map((colour) => buttonFor(colour).dataset.name);
+  resultsTitle.textContent = winners.length === 1 ? `${winners[0]} wins!`
+    : `${winners.slice(0, -1).join(', ')} and ${winners.at(-1)} tie!`;
+
+  resultsList.replaceChildren(...ranked.map((colour) => {
+    const won = total(colour) === best;
+    // Equal scores share a place.
+    const place = ranked.findIndex((other) => total(other) === total(colour)) + 1;
+    const item = document.createElement('li');
+    item.className = won ? 'winner' : '';
+    styleFor(item, colour);
+    item.innerHTML = `<span class="place">${won ? CROWN : place}</span>
+      <svg class="meeple" viewBox="0 0 100 100" role="img"><use href="#meeple"/></svg>
+      <span class="split">${total(colour) - finalPoints(colour)} ${signed(finalPoints(colour))} final</span>
+      <span class="sum">${total(colour)}</span>`;
+    item.querySelector('.meeple').setAttribute('aria-label', buttonFor(colour).dataset.name);
+    return item;
+  }));
+}
+
+document.getElementById('back-to-game').addEventListener('click', () => {
+  if (!finishing) setPhase('play');
+});
+document.getElementById('show-results').addEventListener('click', () => setPhase('results'));
+document.getElementById('adjust-scores').addEventListener('click', () => setPhase('final'));
+document.getElementById('new-game').addEventListener('click', () => {
+  newDialog.returnValue = '';
+  newDialog.showModal();
+});
+
+newDialog.addEventListener('close', () => {
+  if (newDialog.returnValue !== 'new') return;
   game = null;
+  race.dataset.players = '';
   saveGame();
   colourButtons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
   render();

@@ -413,3 +413,100 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   #log-list .name { width: 66px; }
   #log-list .after { width: 34px; }
 }
+
+/* ---- Final scoring ---- */
+#final:not([hidden]),
+#results:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: calc(100dvh - 32px);
+}
+
+.screen-head { display: flex; align-items: center; justify-content: space-between; }
+.screen-head h1 { margin: 0; color: #2f5d3a; }
+.screen-head button { width: auto; min-height: 48px; padding: 0 14px; background: #fff; color: #222; font-size: 1rem; }
+
+/* Lanes are placed by rank, so a change of order slides. */
+#race { position: relative; flex: 1; min-height: 0; }
+
+.racer {
+  position: absolute;
+  left: 0;
+  top: calc(var(--rank) * 100% / var(--count));
+  height: calc(100% / var(--count) - 4px);
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 0 4px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #fff;
+  transition: top 0.8s ease;
+}
+
+.racer.current { border-color: #222; box-shadow: inset 0 0 0 2px #222; }
+.tick { width: 22px; color: #2e8b3d; font-size: 1.4rem; font-weight: 700; }
+.course { --size: clamp(24px, 5dvh, 40px); position: relative; flex: 1; height: var(--size); }
+.course .run {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 4px);
+  height: 8px;
+  width: calc(var(--share) * 100%);
+  border-radius: 4px;
+  background: var(--meeple);
+  opacity: 0.5;
+  transition: width 0.8s ease;
+}
+.course .runner { fill: var(--meeple); stroke: #222; stroke-width: 4; transition: left 0.8s ease; }
+.racer .sum {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  background: var(--meeple);
+  color: var(--ink);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+#final-entry, #final-done { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+#final-entry[hidden], #final-done[hidden] { display: none; }
+#final-done { justify-content: center; }
+#final-who > div { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.2rem; font-weight: 700; }
+#final-who .meeple { width: 34px; height: 34px; margin: 0; }
+#final-who output { min-width: 3ch; font-size: clamp(1.8rem, 5dvh, 2.6rem); line-height: 1; }
+#final-keys { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 6px; }
+#final-keys button { min-height: 0; background: #fff; color: #222; font-size: 1.5rem; }
+#final-submit { min-height: 48px; }
+
+/* ---- Results ---- */
+#results h1 { margin: 0 0 4px; }
+#results-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+#results-list li {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--meeple);
+  color: var(--ink);
+  font-weight: 700;
+}
+#results-list li.winner { flex: 1.7; }
+.place { width: 32px; font-size: 1.3rem; }
+.place .crown { position: static; width: 32px; height: 32px; }
+/* Coloured meeple on a white tile, as on the score screen. */
+#results-list .meeple { width: 40px; height: 40px; margin: 0; padding: 4px; border-radius: 10px; background: #fff; stroke: none; }
+.split { flex: 1; font-size: 0.85rem; font-weight: 400; text-align: right; }
+#results-list .sum { min-width: 3ch; text-align: right; font-size: clamp(1.8rem, 6dvh, 3rem); }
+.winner .sum { font-size: clamp(2.4rem, 9dvh, 4.5rem) !important; }
+.winner .meeple { width: 64px !important; height: 64px !important; }
+#results button { min-height: 48px; }
+#results .secondary { margin: 0; }
+@media (max-width: 360px) { .screen-head h1 { font-size: 1.3rem; white-space: nowrap; } .screen-head button { padding: 0 10px; white-space: nowrap; } }

@@ -58,6 +58,46 @@
     <div id="rows"></div>
   </main>
 
+  <main id="final" hidden>
+    <div class="screen-head">
+      <h1>Final scoring</h1>
+      <button id="back-to-game" type="button">Back to game</button>
+    </div>
+
+    <div id="race"></div>
+
+    <div id="final-entry">
+      <div id="final-who" aria-live="polite"></div>
+      <div id="final-keys">
+          <button type="button" data-final-key="1">1</button>
+          <button type="button" data-final-key="2">2</button>
+          <button type="button" data-final-key="3">3</button>
+          <button type="button" data-final-key="4">4</button>
+          <button type="button" data-final-key="5">5</button>
+          <button type="button" data-final-key="6">6</button>
+          <button type="button" data-final-key="7">7</button>
+          <button type="button" data-final-key="8">8</button>
+          <button type="button" data-final-key="9">9</button>
+          <button type="button" data-final-key="clear" aria-label="Clear">C</button>
+          <button type="button" data-final-key="0">0</button>
+          <button type="button" data-final-key="back" aria-label="Delete last digit">⌫</button>
+      </div>
+      <button id="final-submit" type="button"></button>
+    </div>
+
+    <div id="final-done">
+      <p>Everyone has scored. Tap a player to change their final score.</p>
+      <button id="show-results" type="button">Show results</button>
+    </div>
+  </main>
+
+  <main id="results" hidden>
+    <h1 id="results-title"></h1>
+    <ol id="results-list"></ol>
+    <button id="new-game" type="button">New game</button>
+    <button id="adjust-scores" type="button" class="secondary">Adjust scores</button>
+  </main>
+
   <dialog id="confirm-dialog" aria-labelledby="confirm-title">
     <h2 id="confirm-title"></h2>
     <ul id="confirm-players"></ul>
@@ -148,11 +188,20 @@
   </dialog>
 
   <dialog id="end-dialog" aria-labelledby="end-title">
-    <h2 id="end-title">End this game?</h2>
-    <p>The scores will be cleared.</p>
+    <h2 id="end-title">Start final scoring?</h2>
+    <p>You can come back to the game if you need to.</p>
     <form method="dialog">
-      <button value="end">End game</button>
+      <button value="end">Final scoring</button>
       <button value="cancel" class="secondary">Keep playing</button>
+    </form>
+  </dialog>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <h2 id="new-title">Start a new game?</h2>
+    <p>These results will be cleared.</p>
+    <form method="dialog">
+      <button value="new">New game</button>
+      <button value="cancel" class="secondary">Keep results</button>
     </form>
   </dialog>
 
