@@ -206,20 +206,12 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 /* A gap, so End is not tapped by mistake. */
 #end-game { margin-left: 16px; }
 
-#undone:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 4px 4px 14px;
-  border-radius: 12px;
-  background: #222;
-  color: #fff;
-}
-
-#undone-text { flex: 1; text-align: left; }
-#undone button { width: auto; min-height: 48px; padding: 0 14px; font-size: 1rem; }
-#put-back { background: #fff; color: #222; }
-#dismiss-undone { background: transparent; }
+#undo-dialog { width: min(100% - 48px, 300px); padding: 0; }
+#undo-dialog form { padding: 16px; text-align: center; }
+#undo-what { margin-bottom: 16px; font-size: 1.3rem; font-weight: 700; }
+#undo-what .meeple { width: 56px; height: 56px; }
+.choices { display: flex; gap: 8px; }
+.choices button.secondary { margin: 0; border: 2px solid #2f5d3a; }
 
 #log-dialog {
   width: min(100% - 24px, 420px);
@@ -260,5 +252,5 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #log-list .change { flex: 1; font-size: 1.6rem; font-weight: 700; }
 #log-list .after { text-align: right; }
 #log-list .adjustment { border-bottom: 4px solid #c62828; }
-#log-list .adjustment .change, #log-list small { color: #c62828; }
-#log-list small { display: block; }
+#log-list small { display: block; color: #555; }
+#log-list .adjustment .change, #log-list .adjustment small { color: #c62828; }

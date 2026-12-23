@@ -56,11 +56,6 @@
       <button id="end-game" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h13l-3 4 3 4H5"/></svg>End</button>
     </header>
     <div id="rows"></div>
-    <div id="undone" role="status" hidden>
-      <span id="undone-text"></span>
-      <button id="put-back" type="button">Put back</button>
-      <button id="dismiss-undone" type="button" aria-label="Close message">✕</button>
-    </div>
   </main>
 
   <dialog id="confirm-dialog" aria-labelledby="confirm-title">
@@ -84,6 +79,17 @@
     <form method="dialog">
       <button id="submit-points" value="add">Add points</button>
       <button value="cancel" class="secondary">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="undo-dialog" aria-labelledby="undo-title">
+    <form method="dialog">
+      <h2 id="undo-title">Undone</h2>
+      <div id="undo-what"></div>
+      <div class="choices">
+        <button value="put-back" class="secondary">Put back</button>
+        <button value="close" autofocus>Close</button>
+      </div>
     </form>
   </dialog>
 

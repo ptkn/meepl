@@ -19,17 +19,16 @@ const undoButton = document.getElementById('undo');
 const logButton = document.getElementById('show-log');
 const logDialog = document.getElementById('log-dialog');
 const logList = document.getElementById('log-list');
-const undoneBar = document.getElementById('undone');
-const undoneText = document.getElementById('undone-text');
-const putBackButton = document.getElementById('put-back');
-const dismissButton = document.getElementById('dismiss-undone');
+const undoDialog = document.getElementById('undo-dialog');
+const undoWhat = document.getElementById('undo-what');
 const confirmDialog = document.getElementById('confirm-dialog');
 const confirmTitle = document.getElementById('confirm-title');
 const confirmPlayers = document.getElementById('confirm-players');
 const starter = document.getElementById('starter');
 
 // The current game: its players and a log of every score entry.
-// Totals are always worked out from the log.
+// Totals are always worked out from the log. Entries are only ever added:
+// Undo adds an entry that cancels an earlier one.
 let game = loadGame();
 let adding = null; // { colour, points } while the pop-up is open.
 
@@ -50,6 +49,18 @@ function total(colour) {
   return game.entries
     .filter((entry) => entry.colour === colour)
     .reduce((sum, entry) => sum + entry.points, 0);
+}
+
+function addEntry(entry) {
+  game.entries.push({ ...entry, at: Date.now() });
+  saveGame();
+  showGame();
+}
+
+// The newest score that has not been undone, or -1 if there is none.
+function lastScoreIndex() {
+  const undone = new Set(game.entries.filter((entry) => entry.undo).map((entry) => entry.of));
+  return game.entries.findLastIndex((entry, i) => !entry.undo && !undone.has(i));
 }
 
 function buttonFor(colour) {
@@ -110,8 +121,7 @@ function showGame() {
   setupScreen.hidden = Boolean(game);
   scoreScreen.hidden = !game;
   if (!game) return;
-  undoButton.disabled = game.entries.length === 0;
-  renderUndone();
+  undoButton.disabled = lastScoreIndex() === -1;
   rows.replaceChildren(...game.players.map((colour) => {
     const button = buttonFor(colour);
     const { name } = button.dataset;
@@ -170,10 +180,7 @@ plusButton.addEventListener('click', () => step(1));
 
 addDialog.addEventListener('close', () => {
   if (addDialog.returnValue !== 'add') return;
-  game.entries.push({ ...adding, at: Date.now() });
-  game.undone = []; // A new score ends the chance to put old ones back.
-  saveGame();
-  showGame();
+  addEntry(adding);
 });
 
 // "+6", or "−2" for an adjustment.
@@ -181,32 +188,30 @@ function signed(points) {
   return points > 0 ? `+${points}` : `−${-points}`;
 }
 
-// Entries removed by Undo are kept in game.undone until they are put back,
-// the message is closed or a new score is added.
-function renderUndone() {
-  const entry = game.undone?.at(-1);
-  undoneBar.hidden = !entry;
-  if (!entry) return;
-  const { name } = buttonFor(entry.colour).dataset;
-  undoneText.textContent = `Undid ${name} ${signed(entry.points)}`;
-}
+let lastUndone = null; // The score shown in the Undone pop-up.
 
 undoButton.addEventListener('click', () => {
-  game.undone = [...(game.undone ?? []), game.entries.pop()];
-  saveGame();
-  showGame();
+  const of = lastScoreIndex();
+  const { colour, points } = game.entries[of];
+  lastUndone = { colour, points };
+  addEntry({ colour, points: -points, undo: true, of });
+
+  const button = buttonFor(colour);
+  undoWhat.replaceChildren(
+    meeple(button, 'div', `${button.dataset.name} ${signed(points)}`));
+  undoDialog.returnValue = '';
+  undoDialog.showModal();
 });
 
-putBackButton.addEventListener('click', () => {
-  game.entries.push(game.undone.pop());
-  saveGame();
-  showGame();
+undoDialog.addEventListener('close', () => {
+  if (undoDialog.returnValue === 'put-back') addEntry({ ...lastUndone, putBack: true });
 });
 
-dismissButton.addEventListener('click', () => {
-  game.undone = [];
-  saveGame();
-  showGame();
+// A tap outside a small pop-up closes it. Such taps land on the dialog itself.
+[undoDialog, logDialog].forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 });
 
 // One line per score, newest first, with the player's total at that point.
@@ -221,14 +226,18 @@ function renderLog() {
     name.textContent = button.dataset.name;
     const change = document.createElement('span');
     change.className = 'change';
-    change.textContent = signed(entry.points);
+    // An undo shows the score it cancelled, marked "undone".
+    change.textContent = signed(entry.undo ? -entry.points : entry.points);
     const after = document.createElement('span');
     after.className = 'after';
     after.textContent = `total ${totals[entry.colour]}`;
-    if (entry.points < 0) {
-      item.className = 'adjustment';
+    // Undos and adjustments share the red style.
+    const red = entry.undo || (entry.points < 0 && !entry.putBack);
+    if (red) item.className = 'adjustment';
+    const label = entry.undo ? 'undone' : entry.putBack ? 'put back' : red ? 'adjustment' : '';
+    if (label) {
       const note = document.createElement('small');
-      note.textContent = 'adjustment';
+      note.textContent = label;
       after.append(note);
     }
     item.append(name, change, after);
@@ -246,11 +255,6 @@ logButton.addEventListener('click', () => {
   renderLog();
   logDialog.showModal();
   logList.scrollTop = 0;
-});
-
-// A tap outside the pop-up lands on the dialog element itself.
-logDialog.addEventListener('click', (event) => {
-  if (event.target === logDialog) logDialog.close();
 });
 
 endButton.addEventListener('click', () => {
