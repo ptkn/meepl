@@ -22,12 +22,15 @@
   <main id="setup">
     <button type="button" class="theme-switch" aria-label="Switch look">
         <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M33 7 7 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <circle cx="13" cy="13" r="4.5" fill="currentColor"/>
-            <path d="M13 3v2.5M13 20.5V23M3 13h2.5M20.5 13H23M6 6l1.8 1.8M20 6l-1.8 1.8M6 20l1.8-1.8"/>
+          <mask id="sun-cut-1" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+            <rect width="40" height="40" fill="#fff"/>
+            <path d="M20.500 15.500a10 10 0 1 0 14 14 11 11 0 0 1-14-14Z" fill="#000" stroke="#000" stroke-width="4.5"/>
+          </mask>
+          <g mask="url(#sun-cut-1)" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="15" cy="15" r="7"/>
+            <path d="M15 2v2.500M15 25.500V28M2 15h2.500M25.500 15H28M5.800 5.800l1.800 1.800M24.200 5.800l-1.800 1.800M5.800 24.200l1.800-1.800"/>
           </g>
-          <path d="M30 20a9 9 0 1 0 7 14.5 9.5 9.5 0 0 1-7-14.5Z" fill="currentColor"/>
+          <path d="M20.500 15.500a10 10 0 1 0 14 14 11 11 0 0 1-14-14Z" fill="currentColor"/>
         </svg>
       </button>
     <h1>Who’s playing?</h1>
@@ -65,12 +68,15 @@
       <h1>Meepl</h1>
       <button type="button" class="theme-switch" aria-label="Switch look">
         <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M33 7 7 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <circle cx="13" cy="13" r="4.5" fill="currentColor"/>
-            <path d="M13 3v2.5M13 20.5V23M3 13h2.5M20.5 13H23M6 6l1.8 1.8M20 6l-1.8 1.8M6 20l1.8-1.8"/>
+          <mask id="sun-cut-2" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+            <rect width="40" height="40" fill="#fff"/>
+            <path d="M20.500 15.500a10 10 0 1 0 14 14 11 11 0 0 1-14-14Z" fill="#000" stroke="#000" stroke-width="4.5"/>
+          </mask>
+          <g mask="url(#sun-cut-2)" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="15" cy="15" r="7"/>
+            <path d="M15 2v2.500M15 25.500V28M2 15h2.500M25.500 15H28M5.800 5.800l1.800 1.800M24.200 5.800l-1.800 1.800M5.800 24.200l1.800-1.800"/>
           </g>
-          <path d="M30 20a9 9 0 1 0 7 14.5 9.5 9.5 0 0 1-7-14.5Z" fill="currentColor"/>
+          <path d="M20.500 15.500a10 10 0 1 0 14 14 11 11 0 0 1-14-14Z" fill="currentColor"/>
         </svg>
       </button>
       <button id="undo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
@@ -140,9 +146,9 @@
     <div id="add-player"></div>
 
     <div id="view-types">
-        <button type="button" data-type="city"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8h3v3h3V8h6v3h3V8h3v13ZM10 21v-4a2 2 0 0 1 4 0v4"/></svg>City</button>
-        <button type="button" data-type="road"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 3 21M17 3l4 18M12 4v3M12 11v3M12 18v3"/></svg>Road</button>
-        <button type="button" data-type="monastery"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9 4h6M5 21V12l7-5 7 5v9ZM10 21v-4a2 2 0 0 1 4 0v4"/></svg>Monastery</button>
+        <button type="button" data-type="city"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44V21M16 44V21M2 21h16M2 21l8-14 8 14M10 7V3l5 2-5 2M32 44V21M44 44V21M30 21h16M30 21l8-14 8 14M38 7V3l5 2-5 2M16 28v-5h3v3h3.5v-3h3v3H29v-3h3v5M19 44v-6a5 5 0 0 1 10 0v6M10 27v4M38 27v4M2 44h44"/></svg>City</button>
+        <button type="button" data-type="road"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 46C5 36 29 35 27 27S11 18 22 3M28 46C29 37 44 33 39 25S23 17 26 3M6 27l2-4 1.500 4 2-3M37 41l2-4 1.500 4 2-3M37 12l2-3 1.500 3"/></svg>Road</button>
+        <button type="button" data-type="monastery"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 44V27l11-9 11 9v17M3 29l13-11 13 11M29 44V16M39 44V16M27 16l7-11 7 11ZM34 5V1M32 2.500h4M12 44v-7a4 4 0 0 1 8 0v7M16 30.500h.01M34 22v5M34 32v4M39 36h6v8M2 44h45M41.500 36v3"/></svg>Monastery</button>
         <button type="button" data-type="adjust"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v8M3 8h8M14 17h7M5 21 19 3"/></svg>Plus / minus</button>
     </div>
 
