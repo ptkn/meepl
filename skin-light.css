@@ -46,7 +46,7 @@
 :root[data-theme="light"] :is(#add-dialog, #confirm-dialog) { background: url(art-compass-faint.svg) center / 380px no-repeat, var(--panel); }
 
 /* Rows: a framed card with a very faint map on it. */
-:root[data-theme="light"] :is(.row, #results-list li) {
+:root[data-theme="light"] :is(.row, #results-list li, #view-types button) {
   background: url(art-grain-faint.svg), var(--meeple);
   border-color: var(--line);
   box-shadow: inset 0 0 0 3px var(--medal), inset 0 0 0 4.5px var(--line), 0 2px 4px #3a281255;
@@ -55,7 +55,7 @@
   --lane-fade: .65;
   --lane-done: var(--ink);
 }
-:root[data-theme="light"] :is(.row, #results-list li)::before {
+:root[data-theme="light"] :is(.row, #results-list li, #view-types button)::before {
   content: "";
   background: var(--ink);
   opacity: .13;

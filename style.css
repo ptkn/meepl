@@ -142,7 +142,8 @@ button.secondary { margin-top: 8px; background: transparent; color: var(--accent
 #rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 
 /* Each row is one big button, filled with the player's colour. */
-.row, #results-list li {
+/* Score rows, results, and the four score types share the player's colour. */
+.row, #results-list li, #view-types button {
   position: relative;
   border: 1.5px solid transparent;
   border-radius: 5px;
@@ -160,9 +161,9 @@ button.secondary { margin-top: 8px; background: transparent; color: var(--accent
 }
 
 /* Room for a skin to lay a texture (::before) or ornaments (::after) on a row. */
-:is(.row, #results-list li)::before,
-:is(.row, #results-list li)::after { position: absolute; inset: 6px; pointer-events: none; }
-:is(.row, #results-list li) > :not(.lane, .flash) { position: relative; z-index: 1; }
+:is(.row, #results-list li, #view-types button)::before,
+:is(.row, #results-list li, #view-types button)::after { position: absolute; inset: 6px; pointer-events: none; }
+:is(.row, #results-list li, #view-types button) > :not(.lane, .flash) { position: relative; z-index: 1; }
 
 /* The meeple sits in a medallion the same size as the + button, like a cut-out. */
 .row :is(.who, .add) {
@@ -224,7 +225,7 @@ button.secondary { margin-top: 8px; background: transparent; color: var(--accent
   box-shadow: inset 0 0 0 4px var(--tile), inset 0 0 0 5px color-mix(in srgb, var(--line) 60%, transparent);
 }
 :is(.step-row, .steps) button:disabled { background: var(--off); color: var(--off-text); }
-#view-types button { font-family: var(--head-font); }
+#view-types button { color: var(--ink); font-family: var(--head-font); }
 :is(#view-monastery, .step-row, .steps) button { font-family: var(--number-font); }
 .steps button { font-size: 5rem; }
 
@@ -452,7 +453,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 }
 
 .screen-head { display: flex; align-items: center; justify-content: space-between; }
-.screen-head h1 { margin: 0; font-size: min(1.2rem, 4.4vw); letter-spacing: 0; white-space: nowrap; }
+.screen-head h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0; white-space: nowrap; }
 .screen-head button { width: auto; min-height: 48px; padding: 0 10px; font-size: 1rem; white-space: nowrap; }
 
 /* Lanes are placed by rank, so a change of order slides. */

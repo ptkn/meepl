@@ -262,6 +262,7 @@ function openAddDialog(colour) {
   addPlayer.replaceChildren(meeple(button, 'div', button.dataset.name));
   addPlayer.firstChild.id = 'add-name';
   chooseType(null);
+  styleFor(document.getElementById('view-types'), colour);
   addDialog.returnValue = '';
   addDialog.showModal();
 }

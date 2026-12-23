@@ -47,7 +47,7 @@
 :root[data-theme="dark"] :is(#add-dialog, #confirm-dialog) { background: url(art-fan-dialog.svg) top center / 100% 170px no-repeat, var(--panel); }
 
 /* Rows: cut corners, a sunburst and gold corner pieces. */
-:root[data-theme="dark"] :is(.row, #results-list li) {
+:root[data-theme="dark"] :is(.row, #results-list li, #view-types button) {
   background: url(art-fan-row.svg) center bottom / 100% 100% no-repeat,
     linear-gradient(#ffffff0d, #0000 45%, #0004), var(--meeple);
   border-radius: 0;
@@ -58,7 +58,7 @@
   --lane-fade: .3;
   --lane-done: #c9a95c;
 }
-:root[data-theme="dark"] :is(.row, #results-list li)::after {
+:root[data-theme="dark"] :is(.row, #results-list li, #view-types button)::after {
   content: "";
   background: url(art-corner-tl.svg) left top no-repeat, url(art-corner-tr.svg) right top no-repeat,
     url(art-corner-br.svg) right bottom no-repeat, url(art-corner-bl.svg) left bottom no-repeat;
@@ -71,14 +71,13 @@
 :root[data-theme="dark"] :is(.row :is(.who, .add), #results-list .meeple) { box-shadow: inset 0 0 0 2px #b89a55, 0 0 0 2px #070c17, 0 0 0 3px #a88a48; }
 
 /* Scoring pop-up. */
-:root[data-theme="dark"] #view-types button { background: url(art-fan-tile.svg) bottom center / 100% 50% no-repeat, var(--tile); }
-:root[data-theme="dark"] :is(#view-types, #view-monastery) button {
+:root[data-theme="dark"] #view-monastery button {
   border-color: transparent;
   border-radius: 0;
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
   box-shadow: inset 0 0 0 2px var(--line), inset 0 0 0 5px var(--tile), inset 0 0 0 6px #a88a4877;
 }
-:root[data-theme="dark"] #view-types .icon { border-color: var(--line); color: var(--add-text); }
+:root[data-theme="dark"] #view-types .icon { border-color: var(--line); background: var(--add); color: var(--add-text); }
 
 :root[data-theme="dark"] .colour svg { opacity: .45; }
 :root[data-theme="dark"] .colour[aria-pressed="true"] svg { opacity: 1; filter: brightness(1.35); }
