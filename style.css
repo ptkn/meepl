@@ -510,3 +510,11 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #results button { min-height: 48px; }
 #results .secondary { margin: 0; }
 @media (max-width: 360px) { .screen-head h1 { font-size: 1.3rem; white-space: nowrap; } .screen-head button { padding: 0 10px; white-space: nowrap; } }
+
+.head-buttons { display: flex; gap: 8px; }
+.result-links { display: flex; gap: 8px; }
+@media (max-width: 360px) {
+  .screen-head h1 { font-size: 1.1rem; }
+  .screen-head button { padding: 0 8px; font-size: 0.85rem; }
+  .head-buttons { gap: 4px; }
+}

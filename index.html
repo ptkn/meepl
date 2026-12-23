@@ -61,7 +61,10 @@
   <main id="final" hidden>
     <div class="screen-head">
       <h1>Final scoring</h1>
-      <button id="back-to-game" type="button">Back to game</button>
+      <div class="head-buttons">
+        <button type="button" class="open-log">Log</button>
+        <button id="back-to-game" type="button">Back to game</button>
+      </div>
     </div>
 
     <div id="race"></div>
@@ -95,7 +98,10 @@
     <h1 id="results-title"></h1>
     <ol id="results-list"></ol>
     <button id="new-game" type="button">New game</button>
-    <button id="adjust-scores" type="button" class="secondary">Adjust scores</button>
+    <div class="result-links">
+      <button type="button" class="open-log secondary">Log</button>
+      <button id="adjust-scores" type="button" class="secondary">Adjust scores</button>
+    </div>
   </main>
 
   <dialog id="confirm-dialog" aria-labelledby="confirm-title">

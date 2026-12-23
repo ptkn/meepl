@@ -387,10 +387,13 @@ function renderLog() {
   logList.replaceChildren(...items);
 }
 
-logButton.addEventListener('click', () => {
-  renderLog();
-  logDialog.showModal();
-  logList.scrollTop = 0;
+// The log opens from the score, final scoring and results screens.
+[logButton, ...document.querySelectorAll('.open-log')].forEach((button) => {
+  button.addEventListener('click', () => {
+    renderLog();
+    logDialog.showModal();
+    logList.scrollTop = 0;
+  });
 });
 
 endButton.addEventListener('click', () => {
