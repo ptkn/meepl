@@ -5,7 +5,7 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 16px;
   font-family: system-ui, sans-serif;
   background: #f4efe2;
   color: #222;
@@ -13,6 +13,8 @@ body {
 }
 
 main { width: 100%; max-width: 420px; }
+
+h1 { margin: 0 0 16px; font-size: 1.6rem; }
 
 button {
   width: 100%;
@@ -24,6 +26,54 @@ button {
   background: #2f5d3a;
   color: #fff;
   touch-action: manipulation;
+}
+
+button:disabled { background: #c9c5ba; color: #4a4a4a; }
+
+.colours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.colour {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border: 4px solid transparent;
+  background: #fff;
+  color: #555;
+}
+
+/* Not in the game: a washed-out version of the meeple colour. */
+.colour svg {
+  width: 100%;
+  height: clamp(48px, 11dvh, 96px);
+  fill: var(--meeple);
+  stroke: #222;
+  stroke-width: 2;
+  filter: saturate(0.35);
+  opacity: 0.35;
+}
+
+.colour[aria-pressed="true"] { border-color: #222; color: #222; font-weight: 700; }
+.colour[aria-pressed="true"] svg { filter: none; opacity: 1; }
+
+.colour[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  line-height: 28px;
 }
 
 dialog {

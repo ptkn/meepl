@@ -11,15 +11,48 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="meeple" viewBox="0 0 100 100">
+      <path d="M50 4C61 4 69 12 69 22C69 27 67 31 64 34C77 37 97 44 97 54C97 62 85 63 74 61C79 72 90 82 91 90C92 95 89 96 85 96H66C61 96 55 79 50 79C45 79 39 96 34 96H15C11 96 8 95 9 90C10 82 21 72 26 61C15 63 3 62 3 54C3 44 23 37 36 34C33 31 31 27 31 22C31 12 39 4 50 4Z"/>
+    </symbol>
+  </svg>
+
   <main>
-    <h1>Carcassonne scorer</h1>
-    <button id="start-game" type="button">Start game</button>
+    <h1>Who’s playing?</h1>
+    <div class="colours">
+      <button class="colour" type="button" data-colour="black" data-name="Black" aria-pressed="false" style="--meeple: #262626">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Black</span>
+      </button>
+      <button class="colour" type="button" data-colour="blue" data-name="Blue" aria-pressed="false" style="--meeple: #1f63c4">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Blue</span>
+      </button>
+      <button class="colour" type="button" data-colour="green" data-name="Green" aria-pressed="false" style="--meeple: #2e8b3d">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Green</span>
+      </button>
+      <button class="colour" type="button" data-colour="pink" data-name="Pink" aria-pressed="false" style="--meeple: #e5559c">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Pink</span>
+      </button>
+      <button class="colour" type="button" data-colour="red" data-name="Red" aria-pressed="false" style="--meeple: #d32f2f">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Red</span>
+      </button>
+      <button class="colour" type="button" data-colour="yellow" data-name="Yellow" aria-pressed="false" style="--meeple: #f2c400">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Yellow</span>
+      </button>
+    </div>
+    <button id="start-game" type="button" disabled>Pick at least 2 colours</button>
   </main>
 
-  <dialog id="hello-dialog">
-    <p>Hello. Your game starts here.</p>
+  <dialog id="next-dialog">
+    <p>The score screen comes next.</p>
+    <p id="player-order"></p>
     <form method="dialog">
-      <button>Close</button>
+      <button>Back</button>
     </form>
   </dialog>
 
