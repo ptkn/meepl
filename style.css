@@ -462,7 +462,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 }
 
 .screen-head { display: flex; align-items: center; justify-content: space-between; }
-.screen-head h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0; white-space: nowrap; }
+.screen-head h1 { margin: 0; font-size: min(1.2rem, 4.8vw); letter-spacing: 0; white-space: nowrap; }
 .screen-head button { width: auto; min-height: 48px; padding: 0 14px; font-size: 1rem; white-space: nowrap; }
 
 /* Lanes are placed by rank, so a change of order slides. */
