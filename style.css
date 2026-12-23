@@ -125,7 +125,7 @@ h2 { margin: 0 0 12px; font-size: 1.3rem; }
 }
 
 /* Meeples that sit straight on a panel need a heavier outline to stand out. */
-:is(#add-player, #undo-what, #log-list, #final-who, #confirm-players, #starter) .meeple { stroke-width: 4; }
+:is(#add-player, #undo-what, #log-list, #final-who, #confirm-players, #starter, #past-list) .meeple { stroke-width: 4; }
 
 #starter { margin: 16px 0; font-size: 1.3rem; font-weight: 700; }
 #starter .meeple { width: 96px; height: 96px; }
@@ -235,7 +235,7 @@ header { display: flex; align-items: center; gap: 6px; }
 header h1 { margin: 0 auto 0 0; font-size: 1.5rem; }
 
 /* The small outlined buttons at the top of screens. */
-:is(header button, .screen-head button, .log-head button) {
+:is(header button, .screen-head button, .log-head button, #past-games) {
   border-color: var(--line);
   background: var(--tile);
   color: var(--tile-text);
@@ -253,7 +253,7 @@ header button {
   font-size: 0.75rem;
 }
 
-header button:disabled { border-color: var(--off); background: transparent; color: var(--off-text); box-shadow: none; }
+:is(header button, #past-games):disabled { border-color: var(--off); background: transparent; color: var(--off-text); box-shadow: none; }
 header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* A gap, so End is not tapped by mistake. */
@@ -522,6 +522,29 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #final-keys button { min-height: 0; padding: 0; font-size: 1.5rem; line-height: 1; }
 #final-submit { min-height: 48px; }
 
+/* ---- Past games ---- */
+#past-games { margin-top: 10px; min-height: 48px; }
+#past:not([hidden]) { display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 32px); }
+#past-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
+#past-list li { margin-bottom: 8px; }
+/* Date and player count on top, then the meeples, then who won. */
+#past-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 10px;
+  padding: 10px 14px;
+  border-color: var(--line);
+  background: var(--tile);
+  color: var(--tile-text);
+  font-size: 1rem;
+  text-align: left;
+}
+#past-list .when { font-weight: 700; }
+#past-list .count { text-align: right; }
+#past-list .who-played, #past-list .result { grid-column: 1 / -1; }
+#past-list .who-played { display: flex; gap: 4px; }
+#past-list .meeple { width: 28px; height: 28px; margin: 0; }
+
 /* ---- Results ---- */
 #results h1 { margin: 0 0 4px; }
 #results-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -587,6 +610,11 @@ header button.theme-switch { width: 44px; margin-right: 12px; padding: 2px; bord
   .row .add { font-size: 2.6rem; }
   .row .total { font-size: calc(2.5rem * var(--number-scale)); }
   .lane { bottom: 3px; }
+  #setup h1 { margin-bottom: 10px; }
+  .colours { gap: 8px; margin-bottom: 10px; }
+  .colour { padding: 6px; gap: 2px; }
+  #start-game, #past-games { min-height: 46px; }
+  #past-games { margin-top: 6px; }
   #view-types .icon { width: 46px; height: 46px; padding: 9px; }
   #final { gap: 4px; }
   #final-who output, #final-who > div { line-height: 1; }

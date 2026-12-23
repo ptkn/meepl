@@ -1,5 +1,6 @@
 const MIN_PLAYERS = 2;
 const STORAGE_KEY = 'meepl-game';
+const HISTORY_KEY = 'meepl-history';
 const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery', final: 'Final' };
 const STEPS = { city: 2, road: 1 }; // Points added by one tap of the big button.
 // The small button always takes off 1.
@@ -36,11 +37,22 @@ const confirmDialog = document.getElementById('confirm-dialog');
 const confirmTitle = document.getElementById('confirm-title');
 const confirmPlayers = document.getElementById('confirm-players');
 const starter = document.getElementById('starter');
+const pastButton = document.getElementById('past-games');
+const pastScreen = document.getElementById('past');
+const pastList = document.getElementById('past-list');
+const newButton = document.getElementById('new-game');
+const adjustButton = document.getElementById('adjust-scores');
+const continueButton = document.getElementById('continue-game');
+const pastBackButton = document.getElementById('past-back');
 
 // The current game: its players and a log of every score entry.
 // Totals are always worked out from the log. Entries are only ever added:
 // Undo adds an entry that cancels an earlier one.
 let game = loadGame();
+// Finished games, each { id, players, entries }. None are ever removed.
+let pastGames = loadHistory();
+// Which past game screen is open, if any: 'list', or the game being looked at.
+let browsing = null;
 // While the scoring pop-up is open: { colour, type, points, typing }.
 let adding = null;
 
@@ -55,10 +67,32 @@ function loadGame() {
 function saveGame() {
   if (game) localStorage.setItem(STORAGE_KEY, JSON.stringify(game));
   else localStorage.removeItem(STORAGE_KEY);
+  if (phase() === 'results') keepInHistory();
+}
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+// A game that is continued and finished again replaces its earlier copy.
+function keepInHistory() {
+  const { players, entries } = game;
+  const id = game.id ?? entries[0].at;
+  pastGames = [...pastGames.filter((past) => past.id !== id), { id, players, entries }];
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(pastGames));
+}
+
+// The game on screen: a past one being looked at, or else the current one.
+function shown() {
+  return typeof browsing === 'object' && browsing ? browsing : game;
 }
 
 function total(colour) {
-  return game.entries
+  return shown().entries
     .filter((entry) => entry.colour === colour)
     .reduce((sum, entry) => sum + entry.points, 0);
 }
@@ -128,6 +162,7 @@ function render() {
   startButton.textContent = ready
     ? `Start game (${count} players)`
     : `Pick at least ${MIN_PLAYERS} colours`;
+  pastButton.disabled = pastGames.length === 0;
 }
 
 // A meeple in the button's colour, with a caption underneath.
@@ -160,18 +195,29 @@ startButton.addEventListener('click', () => {
 
 confirmDialog.addEventListener('close', () => {
   if (confirmDialog.returnValue !== 'start') return;
-  game = { players: selectedPlayers().map((button) => button.dataset.colour), entries: [] };
+  game = {
+    id: Date.now(),
+    players: selectedPlayers().map((button) => button.dataset.colour),
+    entries: [],
+  };
   saveGame();
   showGame();
 });
 
-// Shows the score screen if a game is in progress, otherwise the colour screen.
+// Shows the screen for the current game. With no game in progress, that is the
+// colour screen or one of the past game screens.
 function showGame() {
-  setupScreen.hidden = Boolean(game);
+  const past = !game && shown(); // A past game being looked at.
+  setupScreen.hidden = Boolean(game) || browsing !== null;
+  pastScreen.hidden = browsing !== 'list';
   scoreScreen.hidden = phase() !== 'play';
   finalScreen.hidden = phase() !== 'final';
-  resultsScreen.hidden = phase() !== 'results';
+  resultsScreen.hidden = phase() !== 'results' && !past;
+  newButton.hidden = adjustButton.hidden = Boolean(past);
+  continueButton.hidden = pastBackButton.hidden = !past;
   keepScreenOn();
+  if (browsing === 'list') renderPast();
+  if (past) renderResults();
   if (!game) return;
   if (phase() === 'final') renderFinal();
   if (phase() === 'results') renderResults();
@@ -337,13 +383,14 @@ undoDialog.addEventListener('close', () => {
 
 // One line per score, newest first, with the player's total at that point.
 function renderLog() {
+  const { entries } = shown();
   const totals = {};
   // Fills compare the scores that stand. Undone scores and adjustments get
   // none, so a mistake cannot dwarf everything else.
-  const undone = new Set(game.entries.filter((entry) => entry.undo).map((entry) => entry.of));
+  const undone = new Set(entries.filter((entry) => entry.undo).map((entry) => entry.of));
   const stands = (entry, i) => entry.points > 0 && !entry.undo && !undone.has(i);
-  const biggest = Math.max(...game.entries.filter(stands).map((entry) => entry.points));
-  const items = game.entries.map((entry, i) => {
+  const biggest = Math.max(...entries.filter(stands).map((entry) => entry.points));
+  const items = entries.map((entry, i) => {
     const button = buttonFor(entry.colour);
     totals[entry.colour] = (totals[entry.colour] ?? 0) + entry.points;
     const item = meeple(button, 'li', '');
@@ -435,18 +482,23 @@ function setPhase(next) {
   showGame();
 }
 
-function finalEntries(colour) {
-  const undone = new Set(game.entries.filter((entry) => entry.undo).map((entry) => entry.of));
-  return game.entries.filter((entry, i) =>
-    entry.colour === colour && entry.final && !entry.undo && !undone.has(i));
+// Final scores from position `from` in the log onwards.
+function finalEntries(colour, from = 0) {
+  const { entries } = shown();
+  const undone = new Set(entries.filter((entry) => entry.undo).map((entry) => entry.of));
+  return entries.filter((entry, i) =>
+    i >= from && entry.colour === colour && entry.final && !entry.undo && !undone.has(i));
 }
 
-const hasScored = (colour) => finalEntries(colour).length > 0;
-const finalPoints = (colour) => finalEntries(colour).reduce((sum, entry) => sum + entry.points, 0);
+const finalPoints = (colour, from) =>
+  finalEntries(colour, from).reduce((sum, entry) => sum + entry.points, 0);
+// This round of final scoring: a continued game starts a new one, with no ticks.
+const hasScored = (colour) => finalEntries(colour, game.scoredFrom).length > 0;
+const roundPoints = (colour) => finalPoints(colour, game.scoredFrom);
 
 // Lowest score goes first, judged on the scores before final scoring.
 function nextToScore() {
-  const before = (colour) => total(colour) - finalPoints(colour);
+  const before = (colour) => total(colour) - roundPoints(colour);
   return game.players.filter((colour) => !hasScored(colour))
     .sort((a, b) => before(a) - before(b))[0] ?? null;
 }
@@ -506,7 +558,7 @@ function renderFinal() {
 
   const done = hasScored(current);
   if (finalInput.colour !== current) {
-    finalInput = { colour: current, points: done ? finalPoints(current) : 0, typing: false };
+    finalInput = { colour: current, points: done ? roundPoints(current) : 0, typing: false };
   }
   const button = buttonFor(current);
   const who = meeple(button, 'div', `${button.dataset.name}${done ? ' (change)' : ''}`);
@@ -535,7 +587,7 @@ finalSubmit.addEventListener('click', () => {
   if (finishing) return;
   const { colour, points } = finalInput;
   // The log only ever grows, so a change is recorded as the difference.
-  const difference = points - finalPoints(colour);
+  const difference = points - roundPoints(colour);
   const changed = !hasScored(colour) || difference !== 0;
   chosen = null;
   finalInput = { colour: null, points: 0, typing: false };
@@ -552,7 +604,7 @@ finalSubmit.addEventListener('click', () => {
 });
 
 function renderResults() {
-  const ranked = [...game.players].sort((a, b) => total(b) - total(a));
+  const ranked = [...shown().players].sort((a, b) => total(b) - total(a));
   const best = total(ranked[0]);
   const winners = ranked.filter((colour) => total(colour) === best)
     .map((colour) => buttonFor(colour).dataset.name);
@@ -579,8 +631,8 @@ document.getElementById('back-to-game').addEventListener('click', () => {
   if (!finishing) setPhase('play');
 });
 document.getElementById('show-results').addEventListener('click', () => setPhase('results'));
-document.getElementById('adjust-scores').addEventListener('click', () => setPhase('final'));
-document.getElementById('new-game').addEventListener('click', () => {
+adjustButton.addEventListener('click', () => setPhase('final'));
+newButton.addEventListener('click', () => {
   newDialog.returnValue = '';
   newDialog.showModal();
 });
@@ -595,6 +647,67 @@ newDialog.addEventListener('close', () => {
   showGame();
 });
 
+// ---- Past games ----
+
+const finishedAt = (past) => past.entries.at(-1).at;
+
+// "Wed 23 Dec, 19:42" in the phone's own time zone, with the year if not this one.
+function when(time) {
+  const date = new Date(time);
+  const year = date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric';
+  return date.toLocaleString('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short', year, hour: '2-digit', minute: '2-digit',
+  });
+}
+
+// Newest first.
+function renderPast() {
+  pastList.replaceChildren(...[...pastGames].sort((a, b) => finishedAt(b) - finishedAt(a)).map((past) => {
+    const totals = past.players.map((colour) => past.entries
+      .filter((entry) => entry.colour === colour)
+      .reduce((sum, entry) => sum + entry.points, 0));
+    const best = Math.max(...totals);
+    const winners = past.players.filter((colour, i) => totals[i] === best)
+      .map((colour) => buttonFor(colour).dataset.name);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML = '<span class="when"></span><span class="count"></span><span class="who-played"></span><span class="result"></span>';
+    const [time, count, who, result] = button.children;
+    time.textContent = when(finishedAt(past));
+    count.textContent = `${past.players.length} players`;
+    who.append(...past.players.map((colour) => meeple(buttonFor(colour), 'span', '')));
+    result.textContent = winners.length === 1 ? `${winners[0]} won with ${best}`
+      : `${winners.join(' and ')} tied on ${best}`;
+    button.addEventListener('click', () => browse(past));
+    const item = document.createElement('li');
+    item.append(button);
+    return item;
+  }));
+}
+
+function browse(to) {
+  browsing = to;
+  showGame();
+}
+
+pastButton.addEventListener('click', () => browse('list'));
+document.getElementById('past-home').addEventListener('click', () => browse(null));
+pastBackButton.addEventListener('click', () => browse('list'));
+
+// Picks a finished game up where it left off, with every score still in place.
+continueButton.addEventListener('click', () => {
+  const { id, players, entries } = browsing;
+  game = { id, players, entries: [...entries], scoredFrom: entries.length };
+  browsing = null;
+  race.dataset.players = '';
+  saveGame();
+  showGame();
+});
+
+// A game finished before past games were kept is added now.
+if (phase() === 'results') keepInHistory();
+render();
 showGame();
 
 // Offline support. Only runs when served over http(s), not from a file.

@@ -62,6 +62,15 @@
       </button>
     </div>
     <button id="start-game" type="button" disabled>Pick at least 2 colours</button>
+    <button id="past-games" type="button" disabled>Past games</button>
+  </main>
+
+  <main id="past" hidden>
+    <div class="screen-head">
+      <h1>Past games</h1>
+      <button id="past-home" type="button">Back</button>
+    </div>
+    <ol id="past-list"></ol>
   </main>
 
   <main id="scores" hidden>
@@ -127,9 +136,11 @@
     <h1 id="results-title"></h1>
     <ol id="results-list"></ol>
     <button id="new-game" type="button">New game</button>
+    <button id="continue-game" type="button" hidden>Continue game</button>
     <div class="result-links">
       <button type="button" class="open-log secondary">Log</button>
       <button id="adjust-scores" type="button" class="secondary">Adjust scores</button>
+      <button id="past-back" type="button" class="secondary" hidden>Back</button>
     </div>
   </main>
 
@@ -233,7 +244,7 @@
 
   <dialog id="new-dialog" aria-labelledby="new-title">
     <h2 id="new-title">Start a new game?</h2>
-    <p>These results will be cleared.</p>
+    <p>This one is saved in Past games.</p>
     <form method="dialog">
       <button value="new">New game</button>
       <button value="cancel" class="secondary">Keep results</button>
