@@ -1,0 +1,69 @@
+/* The light skin: an old map, for bright sun.
+   Paint only: colours, fonts, textures, borders and shadows. No sizes, spacing
+   or positions: those belong in style.css, so both skins behave alike. */
+
+:root[data-theme="light"] {
+  --pink: #dd8fa9;
+  --ink-pink: #1d0d12;
+  --black: #27231f;
+  --ink-black: #fffaea;
+  --yellow: #e6b034;
+  --ink-yellow: #1f1503;
+  --green: #2f5a2c;
+  --ink-green: #fffaea;
+  --blue: #1f477a;
+  --ink-blue: #fffaea;
+  --red: #8c2018;
+  --ink-red: #fffaea;
+  --text: #2c1c07;
+  --accent: #2c1c07;
+  --panel: #fcf4dc;
+  --line: #3a2812;
+  --tile: #fdf7e3;
+  --tile-text: #2c1c07;
+  --primary: #3a2710;
+  --primary-text: #fdf3d6;
+  --off: #ded0ab;
+  --off-text: #5d4c2e;
+  --quiet: #5d4c2e;
+  --danger: #9b1c12;
+  --medal: #fbf3da;
+  --add: #3a2710;
+  --add-text: #fdf3d6;
+  --outline: #3a2812;
+  --head-font: Digits, Fell, serif;
+  --body-font: Digits, Marcellus, serif;
+  --number-font: Cormorant, serif;
+  --title-weight: 400;
+  --number-scale: 1.08; /* Cormorant draws smaller than Cinzel. */
+  color-scheme: light;
+}
+
+:root[data-theme="light"] body {
+  background: url(art-compass.svg) right -90px bottom -70px / 340px no-repeat,
+    radial-gradient(ellipse at 50% 45%, #0000 60%, #8a662f55), url(art-mottle.svg), url(art-grain.svg), #f7ecca fixed;
+}
+:root[data-theme="light"] :is(#add-dialog, #confirm-dialog) { background: url(art-compass-faint.svg) center / 380px no-repeat, var(--panel); }
+
+/* Rows: a framed card with a very faint map on it. */
+:root[data-theme="light"] :is(.row, #results-list li) {
+  background: url(art-grain-faint.svg), var(--meeple);
+  border-color: var(--line);
+  box-shadow: inset 0 0 0 3px var(--medal), inset 0 0 0 4.5px var(--line), 0 2px 4px #3a281255;
+  --lane-style: dashed;
+  --lane-road: var(--ink);
+  --lane-fade: .65;
+  --lane-done: var(--ink);
+}
+:root[data-theme="light"] :is(.row, #results-list li)::before {
+  content: "";
+  background: var(--ink);
+  opacity: .13;
+  -webkit-mask: url(art-map.svg) center / cover no-repeat;
+  mask: url(art-map.svg) center / cover no-repeat;
+}
+
+/* Engraved medallions: a scalloped edge, a dotted ring and a double line. */
+:root[data-theme="light"] :is(#rows .who, #results-list .meeple) { background: url(art-seal-cream.svg) center / 100% 100% no-repeat; }
+:root[data-theme="light"] :is(.row .add, #view-types .icon) { background: url(art-seal-brown.svg) center / 100% 100% no-repeat; }
+:root[data-theme="light"] #view-types .icon { color: var(--add-text); }

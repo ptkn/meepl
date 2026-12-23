@@ -1,4 +1,17 @@
+/* Layout for both skins: every size, space and position is in this file.
+   Colours and fonts come from variables, set in skin-light.css and
+   skin-dark.css. Fix layout here, never in a skin. */
+@font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url(font-cinzel-700.woff2) format('woff2'); }
+@font-face { font-family: Cinzel; font-weight: 900; font-display: swap; src: url(font-cinzel-900.woff2) format('woff2'); }
+@font-face { font-family: Marcellus; font-display: swap; src: url(font-marcellus.woff2) format('woff2'); }
+@font-face { font-family: Fell; font-display: swap; src: url(font-fell.woff2) format('woff2'); }
+@font-face { font-family: Cormorant; font-weight: 700; font-display: swap; src: url(font-cormorant.woff2) format('woff2'); }
+@font-face { font-family: Digits; font-display: swap; src: url(font-cinzel-700.woff2) format('woff2'); unicode-range: U+30-39; }
+
 * { box-sizing: border-box; }
+
+/* Full-height figures everywhere: some fonts otherwise drop the 3, 4, 5, 7 and 9. */
+*, *::before, *::after { font-variant-numeric: lining-nums; }
 
 body {
   margin: 0;
@@ -6,29 +19,29 @@ body {
   display: grid;
   place-items: center;
   padding: 16px;
-  font-family: system-ui, sans-serif;
-  background: #f4efe2;
-  color: #222;
+  font-family: var(--body-font);
+  color: var(--text);
   text-align: center;
 }
 
 main { width: 100%; max-width: 420px; }
 
-h1 { margin: 0 0 16px; font-size: 1.6rem; }
+h1, h2, #add-player { font-family: var(--head-font); color: var(--accent); }
+h1 { margin: 0 0 16px; font-size: 1.6rem; font-weight: var(--title-weight); text-transform: uppercase; letter-spacing: .06em; }
 
 button {
   width: 100%;
   min-height: 56px;
   font: inherit;
   font-size: 1.2rem;
-  border: 0;
-  border-radius: 12px;
-  background: #2f5d3a;
-  color: #fff;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--primary-text);
   touch-action: manipulation;
 }
 
-button:disabled { background: #c9c5ba; color: #4a4a4a; }
+button:disabled { background: var(--off); color: var(--off-text); }
 
 .colours {
   display: grid;
@@ -45,8 +58,8 @@ button:disabled { background: #c9c5ba; color: #4a4a4a; }
   gap: 6px;
   padding: 10px;
   border: 4px solid transparent;
-  background: #fff;
-  color: #555;
+  background: var(--tile);
+  color: var(--text);
 }
 
 /* Not in the game: a washed-out version of the meeple colour. */
@@ -54,13 +67,13 @@ button:disabled { background: #c9c5ba; color: #4a4a4a; }
   width: 100%;
   height: clamp(48px, 11dvh, 96px);
   fill: var(--meeple);
-  stroke: #222;
+  stroke: var(--outline);
   stroke-width: 2;
   filter: saturate(0.35);
   opacity: 0.35;
 }
 
-.colour[aria-pressed="true"] { border-color: #222; color: #222; font-weight: 700; }
+.colour[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .colour[aria-pressed="true"] svg { filter: none; opacity: 1; }
 
 .colour[aria-pressed="true"]::after {
@@ -71,16 +84,19 @@ button:disabled { background: #c9c5ba; color: #4a4a4a; }
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #222;
-  color: #fff;
+  background: var(--primary);
+  color: var(--primary-text);
   line-height: 28px;
 }
 
 dialog {
   width: min(90vw, 360px);
-  border: 0;
-  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
   padding: 24px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5.5px var(--line), 0 12px 40px #000a;
 }
 
 dialog::backdrop { background: rgb(0 0 0 / 0.5); }
@@ -104,14 +120,18 @@ h2 { margin: 0 0 12px; font-size: 1.3rem; }
   height: 40px;
   margin: 0 auto;
   fill: var(--meeple);
-  stroke: #222;
+  stroke: var(--outline);
   stroke-width: 2;
 }
+
+/* Meeples that sit straight on a panel need a heavier outline to stand out. */
+:is(#add-player, #undo-what, #log-list, #final-who, #confirm-players, #starter) .meeple { stroke-width: 4; }
 
 #starter { margin: 16px 0; font-size: 1.3rem; font-weight: 700; }
 #starter .meeple { width: 96px; height: 96px; }
 
-button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
+:is(button.secondary, #dismiss) { background: transparent; color: var(--accent); }
+button.secondary { margin-top: 8px; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -125,41 +145,48 @@ button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
 #rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 
 /* Each row is one big button, filled with the player's colour. */
+.row, #results-list li {
+  position: relative;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  background: var(--meeple);
+  color: var(--ink);
+  font-family: var(--number-font);
+}
 .row {
   flex: 1;
   display: flex;
   align-items: center;
   min-height: 0;
   padding: 2px 14px;
-  border-radius: 16px;
-  background: var(--meeple);
-  color: var(--ink);
   user-select: none;
 }
 
-/* The meeple sits on a white tile the same size as the + button, like a cut-out. */
-.row .who {
-  width: clamp(44px, 9dvh, 88px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: #fff;
-}
-.row .meeple { width: 80%; height: 80%; stroke: none; }
-.row .total { flex: 1; font-size: clamp(2.6rem, 9dvh, 4.8rem); font-weight: 700; line-height: 1; }
+/* Room for a skin to lay a texture (::before) or ornaments (::after) on a row. */
+:is(.row, #results-list li)::before,
+:is(.row, #results-list li)::after { position: absolute; inset: 6px; pointer-events: none; }
+:is(.row, #results-list li) > :not(.lane, .flash) { position: relative; z-index: 1; }
 
-.row .add {
-  width: clamp(44px, 9dvh, 88px);
+/* The meeple sits in a medallion the same size as the + button, like a cut-out. */
+.row :is(.who, .add) {
+  width: clamp(42px, 8.2dvh, 70px);
   aspect-ratio: 1;
+  flex: none;
+  margin: 0 4px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
-  background: #fff;
-  color: #111;
-  font-size: 3.5rem;
+  border-radius: 50%;
+}
+.row .who { background: var(--medal); }
+.row .who .meeple { position: absolute; inset: 21%; width: 58%; height: 58%; stroke: none; }
+.row .add {
+  background: var(--add);
+  color: var(--add-text);
+  font-family: Marcellus, serif;
+  font-size: 3.2rem;
   line-height: 1;
 }
+.row .total { flex: 1; font-size: calc(clamp(2.7rem, 9.6dvh, 5rem) * var(--number-scale)); font-weight: 700; line-height: 1; }
 
 /* Centred, using about 70% of the screen (more on short phones). */
 #add-dialog {
@@ -184,19 +211,36 @@ button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
   visibility: hidden;
   margin: 0 0 12px;
   padding-bottom: 4px;
-  border-bottom: 4px solid #c62828;
-  color: #c62828;
+  border-bottom: 4px solid var(--danger);
+  color: var(--danger);
   font-weight: 700;
 }
 
 #add-dialog.adjusting #adjustment { visibility: visible; }
 
 .steps { flex: 1; display: flex; gap: 16px; }
-.steps button { border-radius: 20px; background: #222; font-size: 5rem; }
-.steps button:disabled { background: #c9c5ba; }
+/* The big tiles in the scoring pop-up. */
+:is(#view-types, #view-monastery, .step-row, .steps) button {
+  border-color: var(--line);
+  background: var(--tile);
+  color: var(--tile-text);
+  box-shadow: inset 0 0 0 4px var(--tile), inset 0 0 0 5px color-mix(in srgb, var(--line) 60%, transparent);
+}
+:is(.step-row, .steps) button:disabled { background: var(--off); color: var(--off-text); }
+#view-types button { font-family: var(--head-font); }
+:is(#view-monastery, .step-row, .steps) button { font-family: var(--number-font); }
+.steps button { font-size: 5rem; }
 
-header { display: flex; align-items: center; gap: 8px; }
-header h1 { margin: 0 auto 0 0; color: #2f5d3a; }
+header { display: flex; align-items: center; gap: 6px; }
+header h1 { margin: 0 auto 0 0; font-size: 1.5rem; }
+
+/* The small outlined buttons at the top of screens. */
+:is(header button, .screen-head button, .log-head button) {
+  border-color: var(--line);
+  background: var(--tile);
+  color: var(--tile-text);
+  box-shadow: inset 0 0 0 2px var(--tile), inset 0 0 0 3px color-mix(in srgb, var(--line) 55%, transparent);
+}
 
 header button {
   display: flex;
@@ -206,23 +250,21 @@ header button {
   width: 56px;
   min-height: 52px;
   padding: 0;
-  background: #fff;
-  color: #222;
   font-size: 0.75rem;
 }
 
-header button:disabled { background: transparent; color: #8a867c; }
+header button:disabled { border-color: var(--off); background: transparent; color: var(--off-text); box-shadow: none; }
 header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* A gap, so End is not tapped by mistake. */
-#end-game { margin-left: 16px; }
+#end-game { margin-left: 10px; }
 
 #undo-dialog { width: min(100% - 48px, 300px); padding: 0; }
 #undo-dialog form { padding: 16px; text-align: center; }
 #undo-what { margin-bottom: 16px; font-size: 1.3rem; font-weight: 700; }
 #undo-what .meeple { width: 56px; height: 56px; }
 .choices { display: flex; gap: 8px; }
-.choices button.secondary { margin: 0; border: 2px solid #2f5d3a; }
+.choices button.secondary { margin: 0; border: 2px solid var(--line); }
 
 #log-dialog {
   width: min(100% - 24px, 420px);
@@ -230,13 +272,12 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   max-height: none;
   padding: 0;
   overflow: hidden;
-  background: #f4efe2;
 }
 
 .log { display: flex; flex-direction: column; height: 100%; padding: 14px; }
 .log-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .log-head h2 { margin: 0; }
-.log-head button { width: auto; min-height: 48px; padding: 0 20px; background: #fff; color: #222; font-size: 1rem; }
+.log-head button { width: auto; min-height: 48px; padding: 0 20px; font-size: 1rem; }
 
 #log-list {
   flex: 1;
@@ -254,7 +295,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   margin-bottom: 8px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #fff;
+  background-color: var(--tile);
   text-align: left;
 }
 
@@ -262,9 +303,9 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #log-list .name { width: 64px; }
 #log-list .change { flex: 1; font-size: 1.6rem; font-weight: 700; }
 #log-list .after { text-align: right; }
-#log-list .adjustment { border-bottom: 4px solid #c62828; }
-#log-list small { display: block; color: #555; }
-#log-list .adjustment .change, #log-list .adjustment small { color: #c62828; }
+#log-list .adjustment { border-bottom: 4px solid var(--danger); }
+#log-list small { display: block; color: var(--quiet); }
+#log-list .adjustment :is(.change, .change small) { color: var(--danger); }
 
 #add-dialog [hidden] { display: none; }
 #add-dialog .secondary { margin: 4px 0 0; min-height: 48px; }
@@ -277,12 +318,12 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: #222;
 }
 .icon { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 #view-monastery { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 10px; }
-#view-monastery button { min-height: 0; background: #222; font-size: 2.4rem; }
+#view-monastery button { min-height: 0; font-size: 2.4rem; }
+#view-types .icon { width: 72px; height: 72px; padding: 15px; border: 2px solid transparent; border-radius: 50%; stroke-width: 2.6; }
 /* 1 cannot be scored, so its square is left empty. */
 #view-monastery button:first-child { grid-column: 2; }
 
@@ -290,17 +331,16 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 
 #count-points { display: block; font-size: clamp(2.5rem, 9dvh, 5rem); font-weight: 700; line-height: 1; }
 .step-row { flex: 2; display: flex; gap: 10px; margin-bottom: 8px; }
-.step-row button { min-height: 48px; background: #222; font-size: 2rem; }
+.step-row button { min-height: 48px; font-size: 2rem; }
 #step-down { flex: 1; }
 #step-up { flex: 2; }
-.step-row button:disabled { background: #c9c5ba; }
 
 #keypad { flex: 5; display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 6px; }
-#keypad button { min-height: 0; background: #e8e4d8; color: #222; font-size: 1.5rem; }
+#keypad button { min-height: 0; padding: 0; font-size: 1.5rem; line-height: 1; }
+:is(#keypad, #final-keys) button { border: 1px solid var(--line); background: var(--tile); color: var(--tile-text); font-family: var(--number-font); }
 
 #log-list { min-width: 0; }
 #log-list .name { width: 72px; }
-#log-list .name small { color: #555; }
 
 /* A faint bar behind each score, sized against the biggest one. It stops just
    short of the total, which has a fixed width so every bar ends in line. */
@@ -315,7 +355,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
     color-mix(in srgb, var(--meeple) 8%, transparent),
     color-mix(in srgb, var(--meeple) 30%, transparent));
 }
-#log-list .after { flex: none; width: 40px; color: #6b6b6b; font-size: 1.2rem; }
+#log-list .after { flex: none; width: 40px; color: var(--quiet); font-size: 1.2rem; }
 
 /* "undone", "put back" or "adjustment" sits right beside the score it describes. */
 #log-list .change { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -327,9 +367,10 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 .lane {
   --size: clamp(18px, 3.2dvh, 26px);
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 3px;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  bottom: 6px;
   height: var(--size);
 }
 
@@ -338,14 +379,13 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   content: "";
   position: absolute;
   left: 0;
-  top: calc(50% - 3px);
-  height: 6px;
+  top: calc(50% - 1.5px);
   border-radius: 3px;
-  background: var(--ink);
 }
 
-.lane::before { right: 0; opacity: 0.3; }
-.run { width: calc(var(--share) * 100%); }
+/* The whole road, and the part travelled. */
+.lane::before { right: 0; height: 0; border-top: 3px var(--lane-style) var(--lane-road); opacity: var(--lane-fade); }
+.run { width: calc(var(--share) * 100%); height: 3px; background: var(--lane-done); }
 
 .runner {
   position: absolute;
@@ -365,28 +405,33 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   left: calc(50% + 0.95em);
   width: 0.4em;
   height: 0.4em;
-  fill: currentColor;
+  fill: #f2cf6b;
+  stroke: #3a2812;
+  stroke-width: 1;
 }
 
 /* Sits over the + button and lets taps through. */
 .flash {
   position: absolute;
+  z-index: 2;
   right: 10px;
   top: 50%;
   min-width: 96px;
   padding: 8px 12px;
-  border: 3px solid #fff;
+  border: 3px solid var(--medal);
   border-radius: 999px;
-  background: #222;
-  color: #fff;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-family: var(--number-font);
   font-size: 2rem;
   font-weight: 700;
+  line-height: 1.2;
   pointer-events: none;
   transform: translateY(-50%);
   animation: flash 1.6s ease-out forwards;
 }
 
-.flash.negative { background: #c62828; }
+.flash.negative { background: #9b1c12; color: #fff3dc; }
 
 @keyframes flash {
   0% { opacity: 0; transform: translateY(-50%) scale(0.4); }
@@ -398,13 +443,6 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 @media (prefers-reduced-motion: reduce) {
   .flash { animation-name: fade; }
   @keyframes fade { 75% { opacity: 1; } 100% { opacity: 0; } }
-}
-
-/* Short phones: trim the row contents so the lane has room. */
-@media (max-height: 700px) {
-  .row .who, .row .add { width: 42px; border-radius: 12px; }
-  .row .add { font-size: 2.6rem; }
-  .row .total { font-size: 2.5rem; }
 }
 
 @media (max-width: 360px) {
@@ -424,8 +462,8 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 }
 
 .screen-head { display: flex; align-items: center; justify-content: space-between; }
-.screen-head h1 { margin: 0; color: #2f5d3a; }
-.screen-head button { width: auto; min-height: 48px; padding: 0 14px; background: #fff; color: #222; font-size: 1rem; }
+.screen-head h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0; white-space: nowrap; }
+.screen-head button { width: auto; min-height: 48px; padding: 0 14px; font-size: 1rem; white-space: nowrap; }
 
 /* Lanes are placed by rank, so a change of order slides. */
 #race { position: relative; flex: 1; min-height: 0; }
@@ -441,14 +479,14 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   gap: 6px;
   padding: 0 0 0 4px;
   overflow: hidden;
-  border: 3px solid transparent;
-  border-radius: 12px;
-  background: #fff;
+  border: 3px solid color-mix(in srgb, var(--line) 35%, transparent);
+  border-radius: 6px;
+  background: var(--tile);
   transition: top 0.8s ease;
 }
 
-.racer.current { border-color: #222; box-shadow: inset 0 0 0 2px #222; }
-.tick { width: 22px; color: #2e8b3d; font-size: 1.4rem; font-weight: 700; }
+.racer.current { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.tick { width: 22px; color: var(--accent); font-size: 1.4rem; font-weight: 700; }
 .course { --size: clamp(24px, 5dvh, 40px); position: relative; flex: 1; height: var(--size); }
 .course .run {
   position: absolute;
@@ -461,7 +499,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   opacity: 0.5;
   transition: width 0.8s ease;
 }
-.course .runner { fill: var(--meeple); stroke: #222; stroke-width: 4; transition: left 0.8s ease; }
+.course .runner { fill: var(--meeple); stroke: var(--outline); stroke-width: 4; transition: left 0.8s ease; }
 .racer .sum {
   align-self: stretch;
   display: grid;
@@ -469,6 +507,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   width: 64px;
   background: var(--meeple);
   color: var(--ink);
+  font-family: var(--number-font);
   font-size: 1.6rem;
   font-weight: 700;
 }
@@ -478,9 +517,9 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #final-done { justify-content: center; }
 #final-who > div { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.2rem; font-weight: 700; }
 #final-who .meeple { width: 34px; height: 34px; margin: 0; }
-#final-who output { min-width: 3ch; font-size: clamp(1.8rem, 5dvh, 2.6rem); line-height: 1; }
+#final-who output { min-width: 3ch; font-family: var(--number-font); font-size: clamp(1.8rem, 5dvh, 2.6rem); line-height: 1; }
 #final-keys { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 6px; }
-#final-keys button { min-height: 0; background: #fff; color: #222; font-size: 1.5rem; }
+#final-keys button { min-height: 0; padding: 0; font-size: 1.5rem; line-height: 1; }
 #final-submit { min-height: 48px; }
 
 /* ---- Results ---- */
@@ -493,28 +532,72 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   align-items: center;
   gap: 10px;
   padding: 0 14px;
-  border-radius: 14px;
-  background: var(--meeple);
-  color: var(--ink);
   font-weight: 700;
 }
 #results-list li.winner { flex: 1.7; }
 .place { width: 32px; font-size: 1.3rem; }
 .place .crown { position: static; width: 32px; height: 32px; }
-/* Coloured meeple on a white tile, as on the score screen. */
-#results-list .meeple { width: 40px; height: 40px; margin: 0; padding: 4px; border-radius: 10px; background: #fff; stroke: none; }
-.split { flex: 1; font-size: 0.85rem; font-weight: 400; text-align: right; }
-#results-list .sum { min-width: 3ch; text-align: right; font-size: clamp(1.8rem, 6dvh, 3rem); }
-.winner .sum { font-size: clamp(2.4rem, 9dvh, 4.5rem) !important; }
-.winner .meeple { width: 64px !important; height: 64px !important; }
+/* Coloured meeple in a medallion, as on the score screen. */
+#results-list .meeple { width: 44px; height: 44px; margin: 0; padding: 9px; border-radius: 50%; background: var(--medal); stroke: none; }
+.split { flex: 1; font-size: 1rem; font-weight: 400; text-align: right; white-space: nowrap; }
+#results-list .sum { min-width: 3ch; text-align: right; font-size: calc(clamp(1.8rem, 6dvh, 3rem) * var(--number-scale)); }
+#results-list .winner .sum { font-size: calc(clamp(2.4rem, 9dvh, 4.5rem) * var(--number-scale)); }
+#results-list .winner .meeple { width: 64px; height: 64px; padding: 13px; }
 #results button { min-height: 48px; }
 #results .secondary { margin: 0; }
-@media (max-width: 360px) { .screen-head h1 { font-size: 1.3rem; white-space: nowrap; } .screen-head button { padding: 0 10px; white-space: nowrap; } }
 
 .head-buttons { display: flex; gap: 8px; }
-.result-links { display: flex; gap: 8px; }
+.result-links { display: flex; align-items: center; gap: 8px; }
+
+/* ---- The sun and moon switch: just the icon, no button around it. ---- */
+button.theme-switch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-height: 48px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+}
+.theme-switch svg { width: 40px; height: 40px; }
+header button.theme-switch { width: 44px; margin-right: 12px; padding: 2px; border: 0; background: none; color: var(--accent); box-shadow: none; }
+#setup { position: relative; }
+#setup .theme-switch { position: absolute; top: -10px; right: -6px; }
+#setup h1 { padding: 0 40px; }
+
+/* ---- Narrow phones ---- */
 @media (max-width: 360px) {
-  .screen-head h1 { font-size: 1.1rem; }
+  header { gap: 3px; }
+  header h1 { font-size: 1.05rem; letter-spacing: 0; }
+  header button { width: 46px; }
+  header button.theme-switch { width: 38px; margin-right: 4px; }
+  header .theme-switch svg { width: 34px; height: 34px; }
+  #end-game { margin-left: 4px; }
+  #setup h1 { font-size: 1.2rem; letter-spacing: 0; }
+  .screen-head h1 { font-size: 1rem; }
   .screen-head button { padding: 0 8px; font-size: 0.85rem; }
   .head-buttons { gap: 4px; }
+}
+
+/* ---- Short phones ---- */
+@media (max-height: 700px) {
+  .row :is(.who, .add) { width: 40px; margin: 0; }
+  .row .add { font-size: 2.6rem; }
+  .row .total { font-size: calc(2.5rem * var(--number-scale)); }
+  .lane { bottom: 3px; }
+  #view-types .icon { width: 46px; height: 46px; padding: 9px; }
+  #final { gap: 4px; }
+  #final-who output, #final-who > div { line-height: 1; }
+  #final-entry, #final-keys { gap: 4px; }
+  #final-who output { font-size: 1.6rem; }
+  #final-submit { min-height: 44px; line-height: 1; }
+  #results h1 { margin: 0; font-size: 1.4rem; }
+  #results-list { gap: 4px; }
+  #results-list :is(.meeple, .winner .meeple) { width: 28px; height: 28px; padding: 4px; }
+  #results-list .sum { font-size: calc(1.6rem * var(--number-scale)); line-height: 1; }
+  #results-list .winner .sum { font-size: calc(2.2rem * var(--number-scale)); }
+  #results-list .split { font-size: .8rem; }
+  #results button { min-height: 44px; }
 }

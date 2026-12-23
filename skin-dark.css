@@ -1,0 +1,91 @@
+/* The dark skin: navy and gold, for a dim room.
+   Paint only: colours, fonts, textures, borders and shadows. No sizes, spacing
+   or positions: those belong in style.css, so both skins behave alike. */
+
+:root[data-theme="dark"] {
+  --pink: #7a3b54;
+  --ink-pink: #eee0bf;
+  --black: #1d1c1b;
+  --ink-black: #eee0bf;
+  --yellow: #755510;
+  --ink-yellow: #f6e9c8;
+  --green: #2f4a2c;
+  --ink-green: #eee0bf;
+  --blue: #213a59;
+  --ink-blue: #eee0bf;
+  --red: #6d231c;
+  --ink-red: #eee0bf;
+  --text: #d9cba6;
+  --accent: #cfae62;
+  --panel: #0d172a;
+  --line: #a88a48;
+  --tile: #14233d;
+  --tile-text: #e3d3a8;
+  --primary: #b3903f;
+  --primary-text: #0b1220;
+  --off: #172136;
+  --off-text: #8a8577;
+  --quiet: #b3ac98;
+  --danger: #e98574;
+  --medal: #d5c593;
+  --add: radial-gradient(circle, #1d3050, #0b1426);
+  --add-text: #d9bb6e;
+  --outline: #d9cba6;
+  --head-font: Cinzel, serif;
+  --body-font: Digits, Marcellus, serif;
+  --number-font: Cinzel, serif;
+  --title-weight: 900;
+  --number-scale: 1;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+  background: url(art-fan.svg) top center / 412px 206px no-repeat,
+    radial-gradient(circle at 50% 0, #13223c, #04070e 70%) fixed;
+}
+:root[data-theme="dark"] h1 { text-shadow: 0 2px 0 #000; }
+:root[data-theme="dark"] :is(#add-dialog, #confirm-dialog) { background: url(art-fan-dialog.svg) top center / 100% 170px no-repeat, var(--panel); }
+
+/* Rows: cut corners, a sunburst and gold corner pieces. */
+:root[data-theme="dark"] :is(.row, #results-list li) {
+  background: url(art-fan-row.svg) center bottom / 100% 100% no-repeat,
+    linear-gradient(#ffffff0d, #0000 45%, #0004), var(--meeple);
+  border-radius: 0;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  box-shadow: inset 0 0 0 2px #a88a48, inset 0 0 0 4px #070c17, inset 0 0 0 5px #8c733b;
+  --lane-style: solid;
+  --lane-road: #c9a95c;
+  --lane-fade: .3;
+  --lane-done: #c9a95c;
+}
+:root[data-theme="dark"] :is(.row, #results-list li)::after {
+  content: "";
+  background: url(art-corner-tl.svg) left top no-repeat, url(art-corner-tr.svg) right top no-repeat,
+    url(art-corner-br.svg) right bottom no-repeat, url(art-corner-bl.svg) left bottom no-repeat;
+}
+:root[data-theme="dark"] #results-list li.winner {
+  background: url(art-fan-winner.svg) center bottom / 100% 100% no-repeat, linear-gradient(#ffffff12, #0006), var(--meeple);
+}
+
+/* Medallions: a plain gold ring. */
+:root[data-theme="dark"] :is(.row :is(.who, .add), #results-list .meeple) { box-shadow: inset 0 0 0 2px #b89a55, 0 0 0 2px #070c17, 0 0 0 3px #a88a48; }
+
+/* Scoring pop-up. */
+:root[data-theme="dark"] #view-types button { background: url(art-fan-tile.svg) bottom center / 100% 50% no-repeat, var(--tile); }
+:root[data-theme="dark"] :is(#view-types, #view-monastery) button {
+  border-color: transparent;
+  border-radius: 0;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  box-shadow: inset 0 0 0 2px var(--line), inset 0 0 0 5px var(--tile), inset 0 0 0 6px #a88a4877;
+}
+:root[data-theme="dark"] #view-types .icon { border-color: var(--line); color: var(--add-text); }
+
+:root[data-theme="dark"] .colour svg { opacity: .45; }
+:root[data-theme="dark"] .colour[aria-pressed="true"] svg { opacity: 1; filter: brightness(1.35); }
+:root[data-theme="dark"] #log-list li::before {
+  background: linear-gradient(to right, color-mix(in srgb, var(--meeple) 35%, transparent), var(--meeple));
+  filter: brightness(1.25);
+  opacity: .75;
+}
+:root[data-theme="dark"] .course :is(.run, .runner) { filter: brightness(1.4); }
+:root[data-theme="dark"] .course .run { opacity: .8; }
