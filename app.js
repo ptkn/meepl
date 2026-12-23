@@ -3,6 +3,7 @@ const STORAGE_KEY = 'meepl-game';
 const DARK_TEXT = ['pink', 'yellow']; // Colours that need dark text on top.
 const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery' };
 const STEPS = { city: 2, road: 1 }; // Points added by one tap of the big button.
+// The small button always takes off 1.
 
 const colourButtons = [...document.querySelectorAll('.colour')];
 const setupScreen = document.getElementById('setup');
@@ -17,7 +18,6 @@ const addPoints = document.getElementById('add-points');
 const minusButton = document.getElementById('minus');
 const plusButton = document.getElementById('plus');
 const submitButton = document.getElementById('submit-points');
-const backToTypes = document.getElementById('back-to-types');
 const countPoints = document.getElementById('count-points');
 const stepDown = document.getElementById('step-down');
 const stepUp = document.getElementById('step-up');
@@ -179,7 +179,6 @@ function renderAddDialog() {
   // Name the type, as the City and Road screens look alike.
   addPlayer.firstChild.lastChild.textContent =
     [buttonFor(colour).dataset.name, TYPES[type]].filter(Boolean).join(' · ');
-  backToTypes.hidden = view === 'types';
   submitButton.hidden = view === 'types' || view === 'monastery';
 
   const size = Math.abs(points);
@@ -191,7 +190,7 @@ function renderAddDialog() {
   if (view === 'count') {
     const amount = STEPS[type];
     countPoints.textContent = points;
-    stepDown.textContent = `−${amount}`;
+    stepDown.textContent = '−1';
     stepUp.textContent = `+${amount}`;
     stepDown.disabled = points === 0;
   }
@@ -219,9 +218,8 @@ function pressKey(key) {
 
 minusButton.addEventListener('click', () => step(-1));
 plusButton.addEventListener('click', () => step(1));
-stepDown.addEventListener('click', () => step(-Math.min(STEPS[adding.type], adding.points)));
+stepDown.addEventListener('click', () => step(-1));
 stepUp.addEventListener('click', () => step(STEPS[adding.type]));
-backToTypes.addEventListener('click', () => chooseType(null));
 
 document.querySelectorAll('#view-types button').forEach((button) => {
   button.addEventListener('click', () => chooseType(button.dataset.type));
@@ -270,10 +268,15 @@ undoDialog.addEventListener('close', () => {
   if (undoDialog.returnValue === 'put-back') addEntry({ ...lastUndone, putBack: true });
 });
 
-// A tap outside a small pop-up closes it. Such taps land on the dialog itself.
-[undoDialog, logDialog].forEach((dialog) => {
+// A tap on the grey area around a pop-up closes it. Such taps land on the
+// dialog element itself, but outside its box.
+[addDialog, undoDialog, logDialog].forEach((dialog) => {
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right
+      && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) dialog.close();
   });
 });
 

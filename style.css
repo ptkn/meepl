@@ -153,15 +153,17 @@ button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
   line-height: 1;
 }
 
+/* Centred, using about 70% of the screen (more on short phones). */
 #add-dialog {
-  width: 100%;
-  max-width: 420px;
-  margin: auto auto 0;
-  padding: 16px 24px;
-  border-radius: 24px 24px 0 0;
+  width: min(100% - 32px, 400px);
+  height: max(70dvh, min(100dvh - 16px, 500px));
+  max-height: none;
+  padding: 14px 18px;
   text-align: center;
   user-select: none;
 }
+
+#add-dialog[open] { display: flex; flex-direction: column; }
 
 #add-player { margin-bottom: 8px; font-size: 1.3rem; font-weight: 700; }
 #add-name { display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -181,8 +183,8 @@ button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
 
 #add-dialog.adjusting #adjustment { visibility: visible; }
 
-.steps { display: flex; gap: 16px; margin-bottom: 16px; }
-.steps button { height: clamp(80px, 15dvh, 130px); border-radius: 20px; background: #222; font-size: 5rem; }
+.steps { flex: 1; display: flex; gap: 16px; }
+.steps button { border-radius: 20px; background: #222; font-size: 5rem; }
 .steps button:disabled { background: #c9c5ba; }
 
 header { display: flex; align-items: center; gap: 8px; }
@@ -257,33 +259,36 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #log-list .adjustment .change, #log-list .adjustment small { color: #c62828; }
 
 #add-dialog [hidden] { display: none; }
-#add-dialog .secondary { margin: 0; }
-.foot { display: flex; gap: 8px; margin-top: 8px; }
+#add-dialog .secondary { margin: 4px 0 0; min-height: 48px; }
+#add-dialog > div:not(#add-player) { flex: 1; min-height: 0; margin-bottom: 8px; }
 
-#view-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+#view-types { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 12px; }
 #view-types button {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: clamp(96px, 17dvh, 150px);
   background: #222;
 }
 .icon { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-#view-monastery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
-#view-monastery button { height: clamp(72px, 12dvh, 100px); background: #222; font-size: 2.4rem; }
+#view-monastery { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 10px; }
+#view-monastery button { min-height: 0; background: #222; font-size: 2.4rem; }
+/* 1 cannot be scored, so its square is left empty. */
+#view-monastery button:first-child { grid-column: 2; }
+
+#view-count, #view-adjust { display: flex; flex-direction: column; }
 
 #count-points { display: block; font-size: clamp(2.5rem, 9dvh, 5rem); font-weight: 700; line-height: 1; }
-.step-row { display: flex; gap: 10px; margin-bottom: 10px; }
-.step-row button { height: clamp(52px, 10dvh, 88px); background: #222; font-size: 2rem; }
+.step-row { flex: 2; display: flex; gap: 10px; margin-bottom: 8px; }
+.step-row button { min-height: 48px; background: #222; font-size: 2rem; }
 #step-down { flex: 1; }
 #step-up { flex: 2; }
 .step-row button:disabled { background: #c9c5ba; }
 
-#keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
-#keypad button { min-height: 0; height: clamp(42px, 7dvh, 60px); background: #e8e4d8; color: #222; font-size: 1.5rem; }
+#keypad { flex: 5; display: grid; grid-template: repeat(4, 1fr) / repeat(3, 1fr); gap: 6px; }
+#keypad button { min-height: 0; background: #e8e4d8; color: #222; font-size: 1.5rem; }
 
 #log-list { min-width: 0; }
 #log-list .name { width: 80px; }
