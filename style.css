@@ -308,3 +308,90 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
     color-mix(in srgb, var(--meeple) 30%, transparent));
 }
 #log-list .after { flex: none; width: 80px; }
+
+/* Standings: each player's meeple runs along a lane at the foot of the row. */
+.row { position: relative; padding-bottom: clamp(18px, 3.6dvh, 30px); }
+
+.lane {
+  --size: clamp(18px, 3.2dvh, 26px);
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 3px;
+  height: var(--size);
+}
+
+.lane::before,
+.run {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 3px);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.lane::before { right: 0; opacity: 0.3; }
+.run { width: calc(var(--share) * 100%); }
+
+.runner {
+  position: absolute;
+  left: calc((100% - var(--size)) * var(--share));
+  width: var(--size);
+  height: var(--size);
+  fill: var(--meeple);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+/* The crown hangs beside the score, so the number stays where it was. */
+.row .total { position: relative; }
+.crown {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 0.95em);
+  width: 0.4em;
+  height: 0.4em;
+  fill: currentColor;
+}
+
+/* Sits over the + button and lets taps through. */
+.flash {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  min-width: 96px;
+  padding: 8px 12px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #222;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  pointer-events: none;
+  transform: translateY(-50%);
+  animation: flash 1.6s ease-out forwards;
+}
+
+.flash.negative { background: #c62828; }
+
+@keyframes flash {
+  0% { opacity: 0; transform: translateY(-50%) scale(0.4); }
+  15% { opacity: 1; transform: translateY(-50%) scale(1.25); }
+  30%, 75% { opacity: 1; transform: translateY(-50%) scale(1); }
+  100% { opacity: 0; transform: translateY(-90%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash { animation-name: fade; }
+  @keyframes fade { 75% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+/* Short phones: trim the row contents so the lane has room. */
+@media (max-height: 700px) {
+  .row .meeple { height: 24px; }
+  .row .who { font-size: 0.85rem; }
+  .row .add { width: 42px; border-radius: 12px; font-size: 2.6rem; }
+  .row .total { font-size: 2.5rem; }
+}

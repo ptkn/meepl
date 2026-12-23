@@ -4,6 +4,10 @@ const DARK_TEXT = ['pink', 'yellow']; // Colours that need dark text on top.
 const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery' };
 const STEPS = { city: 2, road: 1 }; // Points added by one tap of the big button.
 // The small button always takes off 1.
+// A lane is this many points long, like the board's track, until the leader
+// passes it.
+const LANE_POINTS = 50;
+const CROWN = '<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 2 6l6 5 4-8 4 8 6-5-1 13Z"/></svg>';
 
 const colourButtons = [...document.querySelectorAll('.colour')];
 const setupScreen = document.getElementById('setup');
@@ -64,7 +68,44 @@ function addEntry(entry) {
   game.entries.push({ ...entry, at: Date.now() });
   saveGame();
   showGame();
+  if (!entry.undo) flash(entry); // Undo has its own pop-up.
 }
+
+// Shows "+8" on the player's row for a moment.
+function flash({ colour, points }) {
+  const badge = document.createElement('span');
+  badge.className = points < 0 ? 'flash negative' : 'flash';
+  badge.textContent = signed(points);
+  badge.addEventListener('animationend', () => badge.remove());
+  rows.querySelector(`[data-player="${colour}"]`).append(badge);
+}
+
+// Keeps the screen on during a game. The browser drops the lock whenever the
+// app is hidden or the phone is locked, so it is asked for again on return.
+let wakeLock = null;
+let askingForWakeLock = false;
+
+async function keepScreenOn() {
+  if (!('wakeLock' in navigator)) return;
+  if (!game) {
+    await wakeLock?.release();
+    wakeLock = null;
+    return;
+  }
+  if (askingForWakeLock || (wakeLock && !wakeLock.released)) return;
+  if (document.visibilityState !== 'visible') return;
+  askingForWakeLock = true;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+  } catch {
+    // Refused, for example by battery saver. Scoring works without it.
+  }
+  askingForWakeLock = false;
+}
+
+document.addEventListener('visibilitychange', keepScreenOn);
+// Some browsers only allow the lock after a tap, such as after a reload.
+document.addEventListener('click', keepScreenOn);
 
 // The newest score that has not been undone, or -1 if there is none.
 function lastScoreIndex() {
@@ -129,7 +170,10 @@ confirmDialog.addEventListener('close', () => {
 function showGame() {
   setupScreen.hidden = Boolean(game);
   scoreScreen.hidden = !game;
+  keepScreenOn();
   if (!game) return;
+  const lead = Math.max(...game.players.map(total));
+  const laneLength = Math.max(LANE_POINTS, lead);
   undoButton.disabled = lastScoreIndex() === -1;
   rows.replaceChildren(...game.players.map((colour) => {
     const button = buttonFor(colour);
@@ -140,17 +184,24 @@ function showGame() {
     row.dataset.player = colour;
     row.style.setProperty('--meeple', button.style.getPropertyValue('--meeple'));
     row.style.setProperty('--ink', DARK_TEXT.includes(colour) ? '#111' : '#fff');
-    row.setAttribute('aria-label', `${name}: ${total(colour)} points. Add points`);
+    const leading = lead > 0 && total(colour) === lead;
+    row.setAttribute('aria-label',
+      `${name}: ${total(colour)} points${leading ? ', leading' : ''}. Add points`);
     const who = meeple(button, 'span', name);
     who.className = 'who';
     who.firstChild.style.removeProperty('--meeple');
     const score = document.createElement('span');
     score.className = 'total';
     score.textContent = total(colour);
+    if (leading) score.insertAdjacentHTML('beforeend', CROWN);
     const plus = document.createElement('span');
     plus.className = 'add';
     plus.textContent = '+';
-    row.append(who, score, plus);
+    const lane = document.createElement('span');
+    lane.className = 'lane';
+    lane.style.setProperty('--share', total(colour) / laneLength);
+    lane.innerHTML = '<span class="run"></span><svg class="runner" viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>';
+    row.append(who, score, plus, lane);
     row.addEventListener('click', () => openAddDialog(colour));
     return row;
   }));
