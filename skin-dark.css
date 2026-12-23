@@ -43,7 +43,7 @@
   background: url(art-fan.svg) top center / 412px 206px no-repeat,
     radial-gradient(circle at 50% 0, #13223c, #04070e 70%) fixed;
 }
-:root[data-theme="dark"] h1 { text-shadow: 0 2px 0 #000; }
+:root[data-theme="dark"] :is(h1, #setup h2) { text-shadow: 0 2px 0 #000; }
 :root[data-theme="dark"] :is(#add-dialog, #confirm-dialog) { background: url(art-fan-dialog.svg) top center / 100% 170px no-repeat, var(--panel); }
 
 /* Rows: cut corners, a sunburst and gold corner pieces. */
