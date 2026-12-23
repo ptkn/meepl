@@ -70,15 +70,63 @@
 
   <dialog id="add-dialog" aria-labelledby="add-name">
     <div id="add-player"></div>
-    <output id="add-points" aria-live="polite">0</output>
-    <p id="adjustment">This is a score adjustment</p>
-    <div class="steps">
-      <button id="minus" type="button" aria-label="Minus one">−</button>
-      <button id="plus" type="button" aria-label="Plus one">+</button>
+
+    <div id="view-types">
+        <button type="button" data-type="city"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8h3v3h3V8h6v3h3V8h3v13ZM10 21v-4a2 2 0 0 1 4 0v4"/></svg>City</button>
+        <button type="button" data-type="road"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 3 21M17 3l4 18M12 4v3M12 11v3M12 18v3"/></svg>Road</button>
+        <button type="button" data-type="monastery"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9 4h6M5 21V12l7-5 7 5v9ZM10 21v-4a2 2 0 0 1 4 0v4"/></svg>Monastery</button>
+        <button type="button" data-type="adjust"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v8M3 8h8M14 17h7M5 21 19 3"/></svg>Plus / minus</button>
     </div>
+
+    <div id="view-count">
+      <output id="count-points" aria-live="polite">0</output>
+      <div class="step-row">
+        <button id="step-down" type="button"></button>
+        <button id="step-up" type="button"></button>
+      </div>
+      <div id="keypad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="clear" aria-label="Clear">C</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="back" aria-label="Delete last digit">⌫</button>
+      </div>
+    </div>
+
+    <div id="view-monastery">
+        <button type="button">1</button>
+        <button type="button">2</button>
+        <button type="button">3</button>
+        <button type="button">4</button>
+        <button type="button">5</button>
+        <button type="button">6</button>
+        <button type="button">7</button>
+        <button type="button">8</button>
+        <button type="button">9</button>
+    </div>
+
+    <div id="view-adjust">
+      <output id="add-points" aria-live="polite">0</output>
+      <p id="adjustment">This is a score adjustment</p>
+      <div class="steps">
+        <button id="minus" type="button" aria-label="Minus one">−</button>
+        <button id="plus" type="button" aria-label="Plus one">+</button>
+      </div>
+    </div>
+
     <form method="dialog">
       <button id="submit-points" value="add">Add points</button>
-      <button value="cancel" class="secondary">Cancel</button>
+      <div class="foot">
+        <button id="back-to-types" type="button" class="secondary">Back</button>
+        <button value="cancel" class="secondary">Cancel</button>
+      </div>
     </form>
   </dialog>
 

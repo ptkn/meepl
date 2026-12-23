@@ -163,8 +163,9 @@ button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }
   user-select: none;
 }
 
-#add-player { font-size: 1.3rem; font-weight: 700; }
-#add-player .meeple { width: clamp(40px, 9dvh, 72px); height: clamp(40px, 9dvh, 72px); }
+#add-player { margin-bottom: 8px; font-size: 1.3rem; font-weight: 700; }
+#add-name { display: flex; align-items: center; justify-content: center; gap: 8px; }
+#add-name .meeple { margin: 0; }
 
 #add-points { display: block; font-size: clamp(4rem, 14dvh, 7.5rem); font-weight: 700; line-height: 1.1; }
 
@@ -254,3 +255,36 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #log-list .adjustment { border-bottom: 4px solid #c62828; }
 #log-list small { display: block; color: #555; }
 #log-list .adjustment .change, #log-list .adjustment small { color: #c62828; }
+
+#add-dialog [hidden] { display: none; }
+#add-dialog .secondary { margin: 0; }
+.foot { display: flex; gap: 8px; margin-top: 8px; }
+
+#view-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+#view-types button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: clamp(96px, 17dvh, 150px);
+  background: #222;
+}
+.icon { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+#view-monastery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
+#view-monastery button { height: clamp(72px, 12dvh, 100px); background: #222; font-size: 2.4rem; }
+
+#count-points { display: block; font-size: clamp(2.5rem, 9dvh, 5rem); font-weight: 700; line-height: 1; }
+.step-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.step-row button { height: clamp(52px, 10dvh, 88px); background: #222; font-size: 2rem; }
+#step-down { flex: 1; }
+#step-up { flex: 2; }
+.step-row button:disabled { background: #c9c5ba; }
+
+#keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+#keypad button { min-height: 0; height: clamp(42px, 7dvh, 60px); background: #e8e4d8; color: #222; font-size: 1.5rem; }
+
+#log-list { min-width: 0; }
+#log-list .name { width: 80px; }
+#log-list .name small { color: #555; }

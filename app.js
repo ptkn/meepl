@@ -1,6 +1,8 @@
 const MIN_PLAYERS = 2;
 const STORAGE_KEY = 'meepl-game';
 const DARK_TEXT = ['pink', 'yellow']; // Colours that need dark text on top.
+const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery' };
+const STEPS = { city: 2, road: 1 }; // Points added by one tap of the big button.
 
 const colourButtons = [...document.querySelectorAll('.colour')];
 const setupScreen = document.getElementById('setup');
@@ -15,6 +17,12 @@ const addPoints = document.getElementById('add-points');
 const minusButton = document.getElementById('minus');
 const plusButton = document.getElementById('plus');
 const submitButton = document.getElementById('submit-points');
+const backToTypes = document.getElementById('back-to-types');
+const countPoints = document.getElementById('count-points');
+const stepDown = document.getElementById('step-down');
+const stepUp = document.getElementById('step-up');
+const views = ['types', 'count', 'monastery', 'adjust']
+  .map((name) => [name, document.getElementById(`view-${name}`)]);
 const undoButton = document.getElementById('undo');
 const logButton = document.getElementById('show-log');
 const logDialog = document.getElementById('log-dialog');
@@ -30,7 +38,8 @@ const starter = document.getElementById('starter');
 // Totals are always worked out from the log. Entries are only ever added:
 // Undo adds an entry that cancels an earlier one.
 let game = loadGame();
-let adding = null; // { colour, points } while the pop-up is open.
+// While the scoring pop-up is open: { colour, type, points, typing }.
+let adding = null;
 
 function loadGame() {
   try {
@@ -149,38 +158,91 @@ function showGame() {
 
 function openAddDialog(colour) {
   const button = buttonFor(colour);
-  adding = { colour, points: 0 };
+  adding = { colour };
   addPlayer.replaceChildren(meeple(button, 'div', button.dataset.name));
   addPlayer.firstChild.id = 'add-name';
-  renderAddDialog();
+  chooseType(null);
   addDialog.returnValue = '';
   addDialog.showModal();
 }
 
+// null shows the grid of score types.
+function chooseType(type) {
+  adding = { colour: adding.colour, type, points: 0, typing: false };
+  renderAddDialog();
+}
+
 function renderAddDialog() {
-  const { colour, points } = adding;
+  const { colour, type, points } = adding;
+  const view = !type ? 'types' : STEPS[type] ? 'count' : type;
+  views.forEach(([name, element]) => { element.hidden = name !== view; });
+  // Name the type, as the City and Road screens look alike.
+  addPlayer.firstChild.lastChild.textContent =
+    [buttonFor(colour).dataset.name, TYPES[type]].filter(Boolean).join(' · ');
+  backToTypes.hidden = view === 'types';
+  submitButton.hidden = view === 'types' || view === 'monastery';
+
   const size = Math.abs(points);
   const unit = size === 1 ? 'point' : 'points';
+  submitButton.disabled = points === 0;
+  submitButton.textContent = points === 0 ? 'Add points'
+    : points > 0 ? `Add ${size} ${unit}` : `Take off ${size} ${unit}`;
+
+  if (view === 'count') {
+    const amount = STEPS[type];
+    countPoints.textContent = points;
+    stepDown.textContent = `−${amount}`;
+    stepUp.textContent = `+${amount}`;
+    stepDown.disabled = points === 0;
+  }
   addPoints.textContent = points;
   addDialog.classList.toggle('adjusting', points < 0);
   // A score can be corrected downwards, but never below zero.
   minusButton.disabled = points <= -total(colour);
-  submitButton.disabled = points === 0;
-  submitButton.textContent = points === 0 ? 'Add points'
-    : points > 0 ? `Add ${size} ${unit}` : `Take off ${size} ${unit}`;
 }
 
 function step(amount) {
   adding.points += amount;
+  adding.typing = false;
+  renderAddDialog();
+}
+
+// The first digit replaces whatever is shown; further digits are appended.
+function pressKey(key) {
+  const digits = String(adding.points);
+  if (key === 'clear') adding.points = 0;
+  else if (key === 'back') adding.points = Number(digits.slice(0, -1));
+  else adding.points = Number((adding.typing ? digits : '') + key) % 1000;
+  adding.typing = key !== 'clear';
   renderAddDialog();
 }
 
 minusButton.addEventListener('click', () => step(-1));
 plusButton.addEventListener('click', () => step(1));
+stepDown.addEventListener('click', () => step(-Math.min(STEPS[adding.type], adding.points)));
+stepUp.addEventListener('click', () => step(STEPS[adding.type]));
+backToTypes.addEventListener('click', () => chooseType(null));
+
+document.querySelectorAll('#view-types button').forEach((button) => {
+  button.addEventListener('click', () => chooseType(button.dataset.type));
+});
+
+document.querySelectorAll('#keypad button').forEach((button) => {
+  button.addEventListener('click', () => pressKey(button.dataset.key));
+});
+
+// A monastery needs one tap only: the number is added straight away.
+document.querySelectorAll('#view-monastery button').forEach((button) => {
+  button.addEventListener('click', () => {
+    adding.points = Number(button.textContent);
+    addDialog.close('add');
+  });
+});
 
 addDialog.addEventListener('close', () => {
   if (addDialog.returnValue !== 'add') return;
-  addEntry(adding);
+  const { colour, type, points } = adding;
+  addEntry({ colour, points, type });
 });
 
 // "+6", or "−2" for an adjustment.
@@ -192,13 +254,14 @@ let lastUndone = null; // The score shown in the Undone pop-up.
 
 undoButton.addEventListener('click', () => {
   const of = lastScoreIndex();
-  const { colour, points } = game.entries[of];
-  lastUndone = { colour, points };
-  addEntry({ colour, points: -points, undo: true, of });
+  const { colour, points, type } = game.entries[of];
+  lastUndone = { colour, points, type };
+  addEntry({ colour, points: -points, type, undo: true, of });
 
   const button = buttonFor(colour);
   undoWhat.replaceChildren(
-    meeple(button, 'div', `${button.dataset.name} ${signed(points)}`));
+    meeple(button, 'div',
+      [button.dataset.name, TYPES[type], signed(points)].filter(Boolean).join(' ')));
   undoDialog.returnValue = '';
   undoDialog.showModal();
 });
@@ -224,6 +287,11 @@ function renderLog() {
     const name = document.createElement('span');
     name.className = 'name';
     name.textContent = button.dataset.name;
+    if (TYPES[entry.type]) {
+      const kind = document.createElement('small');
+      kind.textContent = TYPES[entry.type];
+      name.append(kind);
+    }
     const change = document.createElement('span');
     change.className = 'change';
     // An undo shows the score it cancelled, marked "undone".
