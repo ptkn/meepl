@@ -49,8 +49,9 @@
   </main>
 
   <main id="scores" hidden>
-    <p>The score screen comes next.</p>
-    <button id="back-to-setup" type="button">Back</button>
+    <h1 class="visually-hidden">Scores</h1>
+    <div id="rows"></div>
+    <button id="end-game" type="button" class="secondary">End game</button>
   </main>
 
   <dialog id="confirm-dialog" aria-labelledby="confirm-title">
@@ -60,6 +61,29 @@
     <form method="dialog">
       <button value="start">Start game</button>
       <button value="back" class="secondary">Back</button>
+    </form>
+  </dialog>
+
+  <dialog id="add-dialog" aria-labelledby="add-name">
+    <div id="add-player"></div>
+    <output id="add-points" aria-live="polite">0</output>
+    <p id="adjustment">This is a score adjustment</p>
+    <div class="steps">
+      <button id="minus" type="button" aria-label="Minus one">−</button>
+      <button id="plus" type="button" aria-label="Plus one">+</button>
+    </div>
+    <form method="dialog">
+      <button id="submit-points" value="add">Add points</button>
+      <button value="cancel" class="secondary">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="end-dialog" aria-labelledby="end-title">
+    <h2 id="end-title">End this game?</h2>
+    <p>The scores will be cleared.</p>
+    <form method="dialog">
+      <button value="end">End game</button>
+      <button value="cancel" class="secondary">Keep playing</button>
     </form>
   </dialog>
 
