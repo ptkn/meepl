@@ -365,7 +365,7 @@ function renderLog() {
     if (label) {
       const note = document.createElement('small');
       note.textContent = label;
-      after.append(note);
+      change.append(note);
     }
     item.append(name, change, after);
     if (stands(entry, i)) {

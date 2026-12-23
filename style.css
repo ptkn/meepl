@@ -299,7 +299,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 #keypad button { min-height: 0; background: #e8e4d8; color: #222; font-size: 1.5rem; }
 
 #log-list { min-width: 0; }
-#log-list .name { width: 80px; }
+#log-list .name { width: 72px; }
 #log-list .name small { color: #555; }
 
 /* A faint bar behind each score, sized against the biggest one. It stops just
@@ -310,13 +310,16 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   position: absolute;
   z-index: -1;
   inset: 0 auto 0 0;
-  width: calc((100% - 100px) * var(--share, 0));
+  width: calc((100% - 60px) * var(--share, 0));
   background: linear-gradient(to right,
     color-mix(in srgb, var(--meeple) 8%, transparent),
     color-mix(in srgb, var(--meeple) 30%, transparent));
 }
-#log-list .after { flex: none; width: 80px; color: #6b6b6b; font-size: 1.2rem; }
-#log-list .after small { font-size: 0.8rem; }
+#log-list .after { flex: none; width: 40px; color: #6b6b6b; font-size: 1.2rem; }
+
+/* "undone", "put back" or "adjustment" sits right beside the score it describes. */
+#log-list .change { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+#log-list .change small { font-size: 0.8rem; font-weight: 400; }
 
 /* Standings: each player's meeple runs along a lane at the foot of the row. */
 .row { position: relative; padding-bottom: clamp(18px, 3.6dvh, 30px); }
@@ -402,4 +405,11 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   .row .who, .row .add { width: 42px; border-radius: 12px; }
   .row .add { font-size: 2.6rem; }
   .row .total { font-size: 2.5rem; }
+}
+
+@media (max-width: 360px) {
+  #log-list li { gap: 8px; padding: 10px 8px; }
+  #log-list .meeple { width: 28px; height: 28px; }
+  #log-list .name { width: 66px; }
+  #log-list .after { width: 34px; }
 }
