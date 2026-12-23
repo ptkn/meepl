@@ -162,7 +162,6 @@ function render() {
   startButton.textContent = ready
     ? `Start game (${count} players)`
     : `Pick at least ${MIN_PLAYERS} colours`;
-  pastButton.disabled = pastGames.length === 0;
 }
 
 // A meeple in the button's colour, with a caption underneath.
@@ -463,7 +462,6 @@ const finalWho = document.getElementById('final-who');
 const finalSubmit = document.getElementById('final-submit');
 const resultsTitle = document.getElementById('results-title');
 const resultsList = document.getElementById('results-list');
-const newDialog = document.getElementById('new-dialog');
 
 let chosen = null; // A player picked by tapping, instead of the next in line.
 let finalInput = { colour: null, points: 0, typing: false };
@@ -632,13 +630,8 @@ document.getElementById('back-to-game').addEventListener('click', () => {
 });
 document.getElementById('show-results').addEventListener('click', () => setPhase('results'));
 adjustButton.addEventListener('click', () => setPhase('final'));
+// The finished game is already in Past games, so there is nothing to confirm.
 newButton.addEventListener('click', () => {
-  newDialog.returnValue = '';
-  newDialog.showModal();
-});
-
-newDialog.addEventListener('close', () => {
-  if (newDialog.returnValue !== 'new') return;
   game = null;
   race.dataset.players = '';
   saveGame();
@@ -691,7 +684,9 @@ function browse(to) {
   showGame();
 }
 
-pastButton.addEventListener('click', () => browse('list'));
+pastButton.addEventListener('click', () => {
+  if (pastGames.length > 0) browse('list');
+});
 document.getElementById('past-home').addEventListener('click', () => browse(null));
 pastBackButton.addEventListener('click', () => browse('list'));
 
