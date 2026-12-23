@@ -9,6 +9,8 @@
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -18,29 +20,39 @@
   </svg>
 
   <main id="setup">
+    <button type="button" class="theme-switch" aria-label="Switch look">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M33 7 7 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="13" cy="13" r="4.5" fill="currentColor"/>
+            <path d="M13 3v2.5M13 20.5V23M3 13h2.5M20.5 13H23M6 6l1.8 1.8M20 6l-1.8 1.8M6 20l1.8-1.8"/>
+          </g>
+          <path d="M30 20a9 9 0 1 0 7 14.5 9.5 9.5 0 0 1-7-14.5Z" fill="currentColor"/>
+        </svg>
+      </button>
     <h1>Who’s playing?</h1>
     <div class="colours">
-      <button class="colour" type="button" data-colour="pink" data-name="Pink" aria-pressed="false" style="--meeple: #e5559c">
+      <button class="colour" type="button" data-colour="pink" data-name="Pink" aria-pressed="false" style="--meeple: var(--pink)">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Pink</span>
       </button>
-      <button class="colour" type="button" data-colour="black" data-name="Black" aria-pressed="false" style="--meeple: #262626">
+      <button class="colour" type="button" data-colour="black" data-name="Black" aria-pressed="false" style="--meeple: var(--black)">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Black</span>
       </button>
-      <button class="colour" type="button" data-colour="yellow" data-name="Yellow" aria-pressed="false" style="--meeple: #f2c400">
+      <button class="colour" type="button" data-colour="yellow" data-name="Yellow" aria-pressed="false" style="--meeple: var(--yellow)">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Yellow</span>
       </button>
-      <button class="colour" type="button" data-colour="green" data-name="Green" aria-pressed="false" style="--meeple: #2e8b3d">
+      <button class="colour" type="button" data-colour="green" data-name="Green" aria-pressed="false" style="--meeple: var(--green)">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Green</span>
       </button>
-      <button class="colour" type="button" data-colour="blue" data-name="Blue" aria-pressed="false" style="--meeple: #1f63c4">
+      <button class="colour" type="button" data-colour="blue" data-name="Blue" aria-pressed="false" style="--meeple: var(--blue)">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Blue</span>
       </button>
-      <button class="colour" type="button" data-colour="red" data-name="Red" aria-pressed="false" style="--meeple: #d32f2f">
+      <button class="colour" type="button" data-colour="red" data-name="Red" aria-pressed="false" style="--meeple: var(--red)">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Red</span>
       </button>
@@ -51,6 +63,16 @@
   <main id="scores" hidden>
     <header>
       <h1>Meepl</h1>
+      <button type="button" class="theme-switch" aria-label="Switch look">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M33 7 7 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="13" cy="13" r="4.5" fill="currentColor"/>
+            <path d="M13 3v2.5M13 20.5V23M3 13h2.5M20.5 13H23M6 6l1.8 1.8M20 6l-1.8 1.8M6 20l1.8-1.8"/>
+          </g>
+          <path d="M30 20a9 9 0 1 0 7 14.5 9.5 9.5 0 0 1-7-14.5Z" fill="currentColor"/>
+        </svg>
+      </button>
       <button id="undo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
       <button id="show-log" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Log</button>
       <button id="end-game" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h13l-3 4 3 4H5"/></svg>End</button>

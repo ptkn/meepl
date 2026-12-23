@@ -1,6 +1,5 @@
 const MIN_PLAYERS = 2;
 const STORAGE_KEY = 'meepl-game';
-const DARK_TEXT = ['pink', 'yellow']; // Colours that need dark text on top.
 const TYPES = { city: 'City', road: 'Road', monastery: 'Monastery', final: 'Final' };
 const STEPS = { city: 2, road: 1 }; // Points added by one tap of the big button.
 // The small button always takes off 1.
@@ -188,7 +187,7 @@ function showGame() {
     row.className = 'row';
     row.dataset.player = colour;
     row.style.setProperty('--meeple', button.style.getPropertyValue('--meeple'));
-    row.style.setProperty('--ink', DARK_TEXT.includes(colour) ? '#111' : '#fff');
+    row.style.setProperty('--ink', `var(--ink-${colour})`);
     const leading = lead > 0 && total(colour) === lead;
     row.setAttribute('aria-label',
       `${name}: ${total(colour)} points${leading ? ', leading' : ''}. Add points`);
@@ -454,7 +453,7 @@ function nextToScore() {
 
 function styleFor(element, colour) {
   element.style.setProperty('--meeple', buttonFor(colour).style.getPropertyValue('--meeple'));
-  element.style.setProperty('--ink', DARK_TEXT.includes(colour) ? '#111' : '#fff');
+  element.style.setProperty('--ink', `var(--ink-${colour})`);
 }
 
 // The lanes are made once and then moved, so that changes are animated.
