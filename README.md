@@ -12,7 +12,7 @@ the back of the sofa? Bring the tiles and a few meeples. Meepl keeps the track
 for up to six players, and works offline once you've opened it.
 
 ### ↩️ Butterfingers welcome
-Gave Blue the city that was Red's? Tap **Undo**. Every score goes in the log,
+Gave Blue the city that was Red's? Tap **Undo**. Every score is written down,
 so "hang on, how have you got 47?" has an answer.
 
 ### ⏸️ Stop for dinner, carry on later
@@ -34,7 +34,7 @@ Finished too soon? Find it in **Past games** and pick up where you left off.
 
 ### When things go wrong
 - Undo, step by step, with a **Put back** button if you undo too much
-- A score log showing who scored what, and what for
+- **Scores** shows who scored what, and what for
 
 ### The grand finale
 - Final scoring, one player at a time, lowest score first
@@ -44,7 +44,7 @@ Finished too soon? Find it in **Past games** and pick up where you left off.
 
 ### Past games
 - Every finished game saved, with its date, players and winner
-- Look back at the results and the full log
+- Look back at the results and every score
 - Continue any of them
 
 ### Looks

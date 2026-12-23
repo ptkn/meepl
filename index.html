@@ -95,7 +95,7 @@
         </svg>
       </button>
       <button id="undo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
-      <button id="show-log" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Log</button>
+      <button id="show-log" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Scores</button>
       <button id="end-game" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h13l-3 4 3 4H5"/></svg>End</button>
     </header>
     <div id="rows"></div>
@@ -105,7 +105,7 @@
     <div class="screen-head">
       <h1>Final scoring</h1>
       <div class="head-buttons">
-        <button type="button" class="open-log">Log</button>
+        <button type="button" class="open-log">Scores</button>
         <button id="back-to-game" type="button">Back to game</button>
       </div>
     </div>
@@ -143,7 +143,7 @@
     <button id="new-game" type="button">New game</button>
     <button id="continue-game" type="button" hidden>Continue game</button>
     <div class="result-links">
-      <button type="button" class="open-log secondary">Log</button>
+      <button type="button" class="open-log secondary">Scores</button>
       <button id="adjust-scores" type="button" class="secondary">Adjust scores</button>
       <button id="past-back" type="button" class="secondary" hidden>Back</button>
     </div>
@@ -231,7 +231,7 @@
   <dialog id="log-dialog" aria-labelledby="log-title">
     <div class="log">
       <div class="log-head">
-        <h2 id="log-title">Score log</h2>
+        <h2 id="log-title">Score so far</h2>
         <form method="dialog"><button>Close</button></form>
       </div>
       <ol id="log-list" reversed></ol>

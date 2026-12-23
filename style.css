@@ -26,8 +26,8 @@ body {
 
 main { width: 100%; max-width: 420px; }
 
-h1, h2, #add-player { font-family: var(--head-font); color: var(--accent); }
-h1 { margin: 0 0 16px; font-size: 1.6rem; font-weight: var(--title-weight); text-transform: uppercase; letter-spacing: .06em; }
+h1, h2, #add-player { font-family: var(--head-font); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+h1 { margin: 0 0 16px; font-size: 1.6rem; font-weight: var(--title-weight); }
 
 button {
   width: 100%;
@@ -231,7 +231,7 @@ button.secondary { margin-top: 8px; background: transparent; color: var(--accent
 header { display: flex; align-items: center; gap: 6px; }
 /* The logo takes its colour from the skin; its shape never changes. */
 .logo svg { display: block; width: 100%; height: auto; fill: var(--accent); }
-header .logo { flex: 0 1 132px; min-width: 0; margin: 0 auto 0 0; }
+header .logo { flex: 0 1 114px; min-width: 0; margin: 0 auto 0 0; }
 
 /* The small outlined buttons at the top of screens. */
 :is(header button, .screen-head button, .log-head button) {
@@ -396,18 +396,9 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
   stroke-width: 7;
 }
 
-/* The crown hangs beside the score, so the number stays where it was. */
-.row .total { position: relative; }
-.crown {
-  position: absolute;
-  top: 0;
-  left: calc(50% + 0.95em);
-  width: 0.4em;
-  height: 0.4em;
-  fill: #f2cf6b;
-  stroke: #3a2812;
-  stroke-width: 1;
-}
+.crown { fill: #f2cf6b; stroke: #3a2812; stroke-width: 1; }
+/* The leader wears it: over the meeple's head, a little askew. */
+.row .who .crown { position: absolute; top: -19%; left: 17%; width: 62%; height: 62%; transform: rotate(-7deg); }
 
 /* Sits over the + button and lets taps through. */
 .flash {
@@ -461,8 +452,8 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 }
 
 .screen-head { display: flex; align-items: center; justify-content: space-between; }
-.screen-head h1 { margin: 0; font-size: min(1.2rem, 4.8vw); letter-spacing: 0; white-space: nowrap; }
-.screen-head button { width: auto; min-height: 48px; padding: 0 14px; font-size: 1rem; white-space: nowrap; }
+.screen-head h1 { margin: 0; font-size: min(1.2rem, 4.4vw); letter-spacing: 0; white-space: nowrap; }
+.screen-head button { width: auto; min-height: 48px; padding: 0 10px; font-size: 1rem; white-space: nowrap; }
 
 /* Lanes are placed by rank, so a change of order slides. */
 #race { position: relative; flex: 1; min-height: 0; }
@@ -558,7 +549,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 }
 #results-list li.winner { flex: 1.7; }
 .place { width: 32px; font-size: 1.3rem; }
-.place .crown { position: static; width: 32px; height: 32px; }
+.place .crown { width: 32px; height: 32px; }
 /* Coloured meeple in a medallion, as on the score screen. */
 #results-list .meeple { width: 44px; height: 44px; margin: 0; padding: 9px; border-radius: 50%; background: var(--medal); stroke: none; }
 .split { flex: 1; font-size: 1rem; font-weight: 400; text-align: right; white-space: nowrap; }
@@ -588,7 +579,7 @@ header button.theme-switch { width: 44px; margin-right: 12px; padding: 2px; bord
 #setup { position: relative; }
 #setup .theme-switch { position: absolute; top: -10px; right: -6px; }
 #setup .logo { width: min(64%, 250px); margin: 0 auto 14px; }
-#setup h2 { font-weight: var(--title-weight); text-transform: uppercase; letter-spacing: .06em; }
+#setup h2 { font-weight: var(--title-weight); }
 
 /* ---- Narrow phones ---- */
 @media (max-width: 360px) {
@@ -607,6 +598,7 @@ header button.theme-switch { width: 44px; margin-right: 12px; padding: 2px; bord
 @media (max-height: 700px) {
   .row :is(.who, .add) { width: 40px; margin: 0; }
   .row .add { font-size: 2.6rem; }
+  .row .who .crown { top: -11%; }
   .row .total { font-size: calc(2.5rem * var(--number-scale)); }
   .lane { bottom: 3px; }
   #setup .logo { width: 128px; margin-bottom: 4px; }

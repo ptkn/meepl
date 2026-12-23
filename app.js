@@ -242,7 +242,7 @@ function showGame() {
     const score = document.createElement('span');
     score.className = 'total';
     score.textContent = total(colour);
-    if (leading) score.insertAdjacentHTML('beforeend', CROWN);
+    if (leading) who.insertAdjacentHTML('beforeend', CROWN);
     const plus = document.createElement('span');
     plus.className = 'add';
     plus.textContent = '+';
