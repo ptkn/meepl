@@ -84,3 +84,31 @@ dialog {
 }
 
 dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+
+h2 { margin: 0 0 12px; font-size: 1.3rem; }
+
+#confirm-players {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.meeple {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  fill: var(--meeple);
+  stroke: #222;
+  stroke-width: 2;
+}
+
+#starter { margin: 16px 0; font-size: 1.3rem; font-weight: 700; }
+#starter .meeple { width: 96px; height: 96px; }
+
+button.secondary { margin-top: 8px; background: transparent; color: #2f5d3a; }

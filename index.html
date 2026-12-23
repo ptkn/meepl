@@ -17,42 +17,49 @@
     </symbol>
   </svg>
 
-  <main>
+  <main id="setup">
     <h1>Who’s playing?</h1>
     <div class="colours">
-      <button class="colour" type="button" data-colour="black" data-name="Black" aria-pressed="false" style="--meeple: #262626">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
-        <span>Black</span>
-      </button>
-      <button class="colour" type="button" data-colour="blue" data-name="Blue" aria-pressed="false" style="--meeple: #1f63c4">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
-        <span>Blue</span>
-      </button>
-      <button class="colour" type="button" data-colour="green" data-name="Green" aria-pressed="false" style="--meeple: #2e8b3d">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
-        <span>Green</span>
-      </button>
       <button class="colour" type="button" data-colour="pink" data-name="Pink" aria-pressed="false" style="--meeple: #e5559c">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Pink</span>
       </button>
-      <button class="colour" type="button" data-colour="red" data-name="Red" aria-pressed="false" style="--meeple: #d32f2f">
+      <button class="colour" type="button" data-colour="black" data-name="Black" aria-pressed="false" style="--meeple: #262626">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
-        <span>Red</span>
+        <span>Black</span>
       </button>
       <button class="colour" type="button" data-colour="yellow" data-name="Yellow" aria-pressed="false" style="--meeple: #f2c400">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
         <span>Yellow</span>
       </button>
+      <button class="colour" type="button" data-colour="green" data-name="Green" aria-pressed="false" style="--meeple: #2e8b3d">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Green</span>
+      </button>
+      <button class="colour" type="button" data-colour="blue" data-name="Blue" aria-pressed="false" style="--meeple: #1f63c4">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Blue</span>
+      </button>
+      <button class="colour" type="button" data-colour="red" data-name="Red" aria-pressed="false" style="--meeple: #d32f2f">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#meeple"/></svg>
+        <span>Red</span>
+      </button>
     </div>
     <button id="start-game" type="button" disabled>Pick at least 2 colours</button>
   </main>
 
-  <dialog id="next-dialog">
+  <main id="scores" hidden>
     <p>The score screen comes next.</p>
-    <p id="player-order"></p>
+    <button id="back-to-setup" type="button">Back</button>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <ul id="confirm-players"></ul>
+    <div id="starter"></div>
     <form method="dialog">
-      <button>Back</button>
+      <button value="start">Start game</button>
+      <button value="back" class="secondary">Back</button>
     </form>
   </dialog>
 
