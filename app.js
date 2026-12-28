@@ -82,6 +82,8 @@ function loadHistory() {
 function keepInHistory() {
   const { players, entries } = game;
   const id = game.id ?? entries[0].at;
+  // Counted once per game, however often its scores are changed afterwards.
+  if (!pastGames.some((past) => past.id === id)) stats.event('game-finished', 'Game finished');
   pastGames = [...pastGames.filter((past) => past.id !== id), { id, players, entries }];
   localStorage.setItem(HISTORY_KEY, JSON.stringify(pastGames));
 }
@@ -201,6 +203,8 @@ confirmDialog.addEventListener('close', () => {
   };
   saveGame();
   showGame();
+  const count = game.players.length;
+  stats.event(`game-started-${count}-players`, `Game started, ${count} players`);
 });
 
 // Shows the screen for the current game. With no game in progress, that is the

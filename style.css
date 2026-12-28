@@ -515,6 +515,7 @@ header svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke
 
 /* ---- Past games ---- */
 #past-games { min-height: 48px; }
+#stats { min-height: 32px; margin-top: 2px; font-size: .8rem; }
 #past:not([hidden]) { display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 32px); }
 #past-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
 #past-list li { margin-bottom: 8px; }
@@ -609,6 +610,7 @@ header button.theme-switch { width: 44px; margin-right: 12px; padding: 2px; bord
   .colour { padding: 6px; gap: 2px; }
   #start-game, #past-games { min-height: 46px; }
   #past-games { margin-top: 6px; }
+  #stats { min-height: 28px; margin-top: 0; }
   #view-types .icon { width: 46px; height: 46px; padding: 9px; }
   #final { gap: 4px; }
   #final-who output, #final-who > div { line-height: 1; }

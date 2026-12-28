@@ -1,7 +1,7 @@
 // Network first, falling back to the cached copy when offline.
 // This way your edits show up on reload during development.
-const CACHE = 'meepl-v5';
-const FILES = ['./', 'index.html', 'style.css', 'app.js',
+const CACHE = 'meepl-v6';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'analytics.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'share.png', 'skin-light.css', 'skin-dark.css', 'theme.js',
   'art-compass-faint.svg', 'art-compass.svg', 'art-corner-bl.svg', 'art-corner-br.svg',
   'art-corner-tl.svg', 'art-corner-tr.svg', 'art-fan-dialog.svg', 'art-fan-row.svg',
@@ -17,6 +17,8 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Only the app's own files are kept, not the visit counter's.
+  if (new URL(event.request.url).origin !== location.origin) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
