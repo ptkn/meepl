@@ -2,7 +2,7 @@
 
 **Your Carcassonne score-keeping sidekick.** You lay the tiles, Meepl does the sums.
 
-**[Open Meepl](https://ptkn.github.io/meepl/)**: free, in your phone's browser, with nothing to download.
+**[Open Meepl](https://meepl.ptkn.uk/)**: free, in your phone's browser, with nothing to download.
 
 ## Why you'll want it
 
