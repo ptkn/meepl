@@ -1,6 +1,6 @@
 // Network first, falling back to the cached copy when offline.
 // This way your edits show up on reload during development.
-const CACHE = 'meepl-v6';
+const CACHE = 'meepl-v7';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'analytics.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'share.png', 'skin-light.css', 'skin-dark.css', 'theme.js',
   'art-compass-faint.svg', 'art-compass.svg', 'art-corner-bl.svg', 'art-corner-br.svg',

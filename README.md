@@ -59,7 +59,7 @@ Finished too soon? Find it in **Past games** and pick up where you left off.
   they don't follow you to another phone or browser.
 - **Visits are counted anonymously** with [GoatCounter](https://www.goatcounter.com),
   which uses no cookies: page visits, games started (and how many players) and
-  games finished. You can turn this off at the bottom of the first screen.
+  games finished.
 - **Clearing your browser's data deletes them**, saved games included.
 - **On an iPhone,** add Meepl to your home screen (Share, then *Add to Home
   Screen*). Safari can otherwise clear saved games after about a week unused.
